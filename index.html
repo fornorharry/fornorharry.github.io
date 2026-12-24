@@ -303,7 +303,7 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
     </article>
     <article id="verify">
       <h3><span>Bash</span> One command tests all of it</h3>
-      <p>Every system here has tests. This finds the ones your machine can run and runs them side by side. GitHub runs all of them on every push, and the output here is from there.</p>
+      <p>Every system here has tests. This finds the ones your machine can run and runs them side by side. GitHub <a href="https://github.com/fornorharry/fornorharry.github.io/actions/workflows/systems.yml">runs all of them</a> whenever a system changes, and the output here is from there.</p>
       <pre>$ bash systems/verify.sh
 luau        ok       17.3 s
 lua         ok        9.0 s
@@ -316,7 +316,7 @@ python      ok        2.4 s
 sql         ok        1.4 s
 go          ok       30.7 s
 glsl        ok        0.0 s</pre>
-      <p class="src"><button type="button" data-src="systems/verify.sh .github/workflows/systems.yml">Read the source</button></p>
+      <p class="src"><button type="button" data-src="systems/verify.sh systems/run-luau.sh">Read the source</button></p>
     </article>
   </div>
 </section>
