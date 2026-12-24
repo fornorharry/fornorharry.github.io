@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill tree in CSS</title>
+<!--
+  A working skill tree with no JavaScript at all.
+
+  Each skill is a checkbox. CSS does the rules:
+    - :has() unlocks a skill once the one before it is taken, and stops you refunding a
+      skill that others still depend on.
+    - A CSS counter adds up the points spent.
+    - A chain of eight checked siblings means the budget is gone, and everything else locks.
+  Locked skills use visibility:hidden on the checkbox, so the keyboard can't reach them either.
+-->
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@500;800&family=Sofia+Sans:wght@400;600&display=swap");
+@property --charge { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+* { box-sizing: border-box; margin: 0 }
+body { background: #0b2424; color: #e4efe9; font: 15px/1.4 "Sofia Sans", system-ui, sans-serif; min-height: 100vh; display: grid; place-items: center; padding: 16px }
+form { width: min(660px, 100%); counter-reset: spent }
+input { position: absolute; opacity: 0; width: 1px; height: 1px }
+input:checked { counter-increment: spent }
+.tree { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px 14px; padding: 6px 0 14px }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0 }
+path { fill: none; stroke: #24504d; stroke-width: 3; vector-effect: non-scaling-stroke; pathLength: 1; transition: stroke .3s }
+label { position: relative; z-index: 1; justify-self: center; width: 100%; max-width: 168px; min-height: 82px; display: grid; align-content: center; gap: 2px; text-align: center; padding: 8px;
+  background: #10302f; border-radius: 6px; cursor: pointer; user-select: none; transition: background .25s, color .25s, transform .12s, opacity .25s }
+label b { font: 800 23px/1 "Sofia Sans Extra Condensed", sans-serif }
+label span { font-size: 13px; opacity: .78 }
+label:active { transform: scale(.96) }
+label.root { grid-column: 2 }
+
+/* Everything below the first skill starts locked. */
+label:not(.root) { color: #6d8d88; background: #0d2928; pointer-events: none }
+input:not(#stance) { visibility: hidden }
+
+/* One rule per skill: its parent is taken, so it opens. */
+form:has(#stance:checked) :is([for=dash],[for=guard],[for=heavy]),
+form:has(#dash:checked) [for=blink], form:has(#guard:checked) [for=parry], form:has(#heavy:checked) [for=slam],
+form:has(#blink:checked) [for=afterimage], form:has(#parry:checked) [for=riposte], form:has(#slam:checked) [for=quake],
+form:has(#afterimage:checked):has(#riposte:checked) [for=storm], form:has(#riposte:checked):has(#quake:checked) [for=titan] { color: #e4efe9; background: #174341; pointer-events: auto }
+form:has(#stance:checked) :is(#dash,#guard,#heavy),
+form:has(#dash:checked) #blink, form:has(#guard:checked) #parry, form:has(#heavy:checked) #slam,
+form:has(#blink:checked) #afterimage, form:has(#parry:checked) #riposte, form:has(#slam:checked) #quake,
+form:has(#afterimage:checked):has(#riposte:checked) #storm, form:has(#riposte:checked):has(#quake:checked) #titan { visibility: visible }
+
+/* Eight points spent: nothing new can be taken. This has to beat the rules above, which name
+   skills by id, so it uses !important. --refund is set further down, on skills that can go back. */
+form:has(:checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked) input:not(:checked) { visibility: hidden !important }
+form:has(:checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked) .tree label { pointer-events: var(--refund, none) !important; opacity: var(--shown, .5) }
+form:has(:checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked) .left::after { content: "Out of points. Click a glowing skill at the end of a branch to refund it." }
+
+/* Taken. */
+form:has(#stance:checked) [for=stance], form:has(#dash:checked) [for=dash], form:has(#guard:checked) [for=guard], form:has(#heavy:checked) [for=heavy],
+form:has(#blink:checked) [for=blink], form:has(#parry:checked) [for=parry], form:has(#slam:checked) [for=slam], form:has(#afterimage:checked) [for=afterimage],
+form:has(#riposte:checked) [for=riposte], form:has(#quake:checked) [for=quake], form:has(#storm:checked) [for=storm], form:has(#titan:checked) [for=titan] { background: #f39a41; color: #1b0d02; --refund: auto; --shown: 1 }
+form:has(#dash:checked) .p1, form:has(#guard:checked) .p2, form:has(#heavy:checked) .p3, form:has(#blink:checked) .p4, form:has(#parry:checked) .p5, form:has(#slam:checked) .p6,
+form:has(#afterimage:checked) .p7, form:has(#riposte:checked) .p8, form:has(#quake:checked) .p9, form:has(#storm:checked) .pa, form:has(#titan:checked) .pb { stroke: #f39a41 }
+
+/* A skill others depend on can't be handed back. */
+form:has(:is(#dash,#guard,#heavy):checked) [for=stance], form:has(#blink:checked) [for=dash], form:has(#parry:checked) [for=guard], form:has(#slam:checked) [for=heavy],
+form:has(#afterimage:checked) [for=blink], form:has(#riposte:checked) [for=parry], form:has(#quake:checked) [for=slam],
+form:has(#storm:checked) :is([for=afterimage],[for=riposte]), form:has(#titan:checked) :is([for=riposte],[for=quake]) { pointer-events: none; --refund: none }
+form:has(:is(#dash,#guard,#heavy):checked) #stance, form:has(#blink:checked) #dash, form:has(#parry:checked) #guard, form:has(#slam:checked) #heavy,
+form:has(#afterimage:checked) #blink, form:has(#riposte:checked) #parry, form:has(#quake:checked) #slam,
+form:has(#storm:checked) :is(#afterimage,#riposte), form:has(#titan:checked) :is(#riposte,#quake) { visibility: hidden }
+
+form:has(#stance:focus-visible) [for=stance], form:has(#dash:focus-visible) [for=dash], form:has(#guard:focus-visible) [for=guard], form:has(#heavy:focus-visible) [for=heavy],
+form:has(#blink:focus-visible) [for=blink], form:has(#parry:focus-visible) [for=parry], form:has(#slam:focus-visible) [for=slam], form:has(#afterimage:focus-visible) [for=afterimage],
+form:has(#riposte:focus-visible) [for=riposte], form:has(#quake:focus-visible) [for=quake], form:has(#storm:focus-visible) [for=storm], form:has(#titan:focus-visible) [for=titan] { outline: 3px solid #fff; outline-offset: 3px }
+
+.bottom { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid #24504d; padding-top: 12px }
+.points { font: 800 30px/1 "Sofia Sans Extra Condensed", sans-serif; white-space: nowrap }
+.points::before { content: counter(spent) " of 8 " }
+.left { flex: 1; font-size: 14px; opacity: .8 }
+.left::after { content: "Take a skill to open the next." }
+button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px }
+.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+@media (max-width: 480px) { label b { font-size: 19px } label span { display: none } label { min-height: 58px } .tree { gap: 34px 8px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+<form>
+  <input type="checkbox" id="stance" checked><input type="checkbox" id="dash" checked><input type="checkbox" id="guard"><input type="checkbox" id="heavy">
+  <input type="checkbox" id="blink"><input type="checkbox" id="parry"><input type="checkbox" id="slam">
+  <input type="checkbox" id="afterimage"><input type="checkbox" id="riposte"><input type="checkbox" id="quake">
+  <input type="checkbox" id="storm"><input type="checkbox" id="titan">
+  <div class="tree">
+    <svg viewBox="0 0 300 500" preserveAspectRatio="none" aria-hidden="true">
+      <path class="p1" d="M150 40V95H50V150"/><path class="p2" d="M150 40V150"/><path class="p3" d="M150 40V95H250V150"/>
+      <path class="p4" d="M50 150V250"/><path class="p5" d="M150 150V250"/><path class="p6" d="M250 150V250"/>
+      <path class="p7" d="M50 250V350"/><path class="p8" d="M150 250V350"/><path class="p9" d="M250 250V350"/>
+      <path class="pa" d="M50 350V405H75V460M150 350V405H75V460"/><path class="pb" d="M250 350V405H225V460M150 350V405H225V460"/>
+    </svg>
+    <label class="root" for="stance"><b>Stance</b><span>Hold your ground</span></label>
+    <label for="dash" style="grid-column:1"><b>Dash</b><span>Short burst of speed</span></label><label for="guard"><b>Guard</b><span>Block from the front</span></label><label for="heavy"><b>Heavy hit</b><span>Slow, breaks guard</span></label>
+    <label for="blink"><b>Blink</b><span>Dash through walls</span></label><label for="parry"><b>Parry</b><span>Timed block stuns</span></label><label for="slam"><b>Slam</b><span>Knocks down nearby</span></label>
+    <label for="afterimage"><b>Afterimage</b><span>Leave a decoy</span></label><label for="riposte"><b>Riposte</b><span>Free hit after a parry</span></label><label for="quake"><b>Quake</b><span>Slam sends a wave</span></label>
+    <div class="wide"><label for="storm"><b>Storm step</b><span>Needs Afterimage and Riposte</span></label><label for="titan"><b>Titan</b><span>Needs Riposte and Quake</span></label></div>
+  </div>
+  <div class="bottom"><p class="points">points</p><p class="left"></p><button type="reset">Reset</button></div>
+</form>
+</html>
