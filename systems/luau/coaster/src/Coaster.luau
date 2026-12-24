@@ -123,7 +123,7 @@ function Coaster.new(track: Track.Track, settings: Settings?): Coaster
 		local block = (#holds - (id - 1)) % #holds + 1
 		local hold = holds[block]
 		self.Owner[block] = id
-		table.insert(self.Trains, {
+		local train: Train = {
 			Id = id,
 			Distance = hold.To - MARGIN,
 			Speed = 0,
@@ -136,7 +136,8 @@ function Coaster.new(track: Track.Track, settings: Settings?): Coaster
 			Laps = 0,
 			Vertical = 1,
 			Lateral = 0,
-		})
+		}
+		table.insert(self.Trains, train)
 	end
 	return self
 end

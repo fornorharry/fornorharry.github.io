@@ -99,9 +99,9 @@ function Track.new(nodes: { Node }, settings: Settings?): Track
 	-- Resample to an even spacing that divides the length exactly, so the ends meet.
 	local count = math.max(16, math.floor(length / (options.Spacing or 1) + 0.5))
 	local spacing = length / count
-	local points: { vector } = table.create(count)
-	local kinds: { Kind | false } = table.create(count)
-	local rolls: { number } = table.create(count)
+	local points: { vector } = {}
+	local kinds: { Kind | false } = {}
+	local rolls: { number } = {}
 	local cursor = 1
 	for i = 1, count do
 		local distance = (i - 1) * spacing
@@ -120,8 +120,8 @@ function Track.new(nodes: { Node }, settings: Settings?): Track
 		rolls[i] = r0 + (r1 - r0) * math.clamp((distance - from) / math.max(to - from, 1e-3), 0, 1)
 	end
 
-	local tangents: { vector } = table.create(count)
-	local curves: { vector } = table.create(count)
+	local tangents: { vector } = {}
+	local curves: { vector } = {}
 	local top = -math.huge
 	for i = 1, count do
 		local before = points[(i - 2) % count + 1]
