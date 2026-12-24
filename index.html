@@ -2,2523 +2,353 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Littleball91: Roblox Luau systems (combat, player data, monetization) with real Studio test results, an exploit review, and Blender renders.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Littleball91: Roblox systems and Blender films</title>
+<meta name="description" content="Open source game systems by Littleball91: Roblox combat, saving, shops, coasters, pathfinding and more, running live in the page. Plus three films made in Blender.">
+<meta property="og:title" content="Littleball91: Roblox systems and Blender films">
+<meta property="og:description" content="Open source game systems you can play with in the page, and three films made in Blender.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Littleball91 · Luau Systems Portfolio">
-<meta property="og:description" content="Littleball91: Roblox Luau systems (combat, player data, monetization) with real Studio test results, an exploit review, and Blender renders.">
 <meta property="og:url" content="https://fornorharry.github.io/">
-<meta property="og:image" content="https://fornorharry.github.io/renders/smiler.jpg">
+<meta property="og:image" content="https://fornorharry.github.io/films/perihelion.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141924'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%2356a0ff'/%3E%3C/svg%3E">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>Luau Systems Portfolio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<style>
-  /* Layout: a Studio-console shell. Sticky utility bar, a thesis hero with real counts,
-     three systems built like spec sheets with their own Studio test logs, an exploit table,
-     a gallery of Blender renders, then rates. */
-  :root{
-    --bg:#f4f6fa; --panel:#ffffff; --panel-2:#eef1f7; --line:#d6dce7;
-    --fg:#141922; --muted:#55616f; --faint:#7f8b9b;
-    --accent:#1f6dff; --accent-weak:#dbe6ff; --signal:#b86a10; --signal-weak:#fbecd6;
-    --ok:#1d7f47; --ok-weak:#dcf2e5;
-    --console:#10141c; --console-line:#232a37; --console-fg:#d6dde8; --console-dim:#7d8899;
-    --console-ok:#5fd18f; --console-warn:#f0b35c; --console-key:#7cb4ff; --console-str:#e8c48a;
-    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-    --disp:"Chakra Petch",system-ui,sans-serif;
-    --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
-    --maxw:1080px;
-  }
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#0c0f15; --panel:#141924; --panel-2:#1b212e; --line:#28303f;
-    --fg:#e7ecf4; --muted:#9aa6b8; --faint:#6b7687;
-    --accent:#56a0ff; --accent-weak:#16243d; --signal:#e2a14b; --signal-weak:#2e2210;
-    --ok:#4fc27e; --ok-weak:#12291c;
-    --console:#080b10; --console-line:#1d2430;
-    color-scheme:dark;
-  }}
-  :root[data-theme="dark"]{
-    --bg:#0c0f15; --panel:#141924; --panel-2:#1b212e; --line:#28303f;
-    --fg:#e7ecf4; --muted:#9aa6b8; --faint:#6b7687;
-    --accent:#56a0ff; --accent-weak:#16243d; --signal:#e2a14b; --signal-weak:#2e2210;
-    --ok:#4fc27e; --ok-weak:#12291c;
-    --console:#080b10; --console-line:#1d2430;
-    color-scheme:dark;
-  }
-
-  *{box-sizing:border-box}
-  body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden}
-  h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0;letter-spacing:.2px}
-  p{margin:0}
-  a{color:inherit}
-  .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;
-    padding-left:max(16px,env(safe-area-inset-left,0px));
-    padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-
-  /* header */
-  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
-    background:var(--panel);z-index:40}
-  header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;
-    background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line)}
-  .hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-  .brand{font-family:var(--disp);font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:9px;min-width:0}
-  .brand .dot{width:9px;height:9px;border-radius:2px;background:var(--accent);
-    box-shadow:0 0 0 3px var(--accent-weak);flex:none}
-  .nav{display:flex;align-items:center;gap:4px}
-  .nav a{font-family:var(--mono);font-size:.8rem;color:var(--muted);text-decoration:none;
-    padding:7px 10px;border-radius:7px}
-  .nav a:hover{color:var(--fg);background:var(--panel-2)}
-  .tgl{font:inherit;font-family:var(--mono);font-size:.78rem;cursor:pointer;color:var(--muted);
-    background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:7px 10px}
-  .tgl:hover{color:var(--fg)}
-  @media (max-width:640px){.nav a.hidesm{display:none}}
-
-  /* hero */
-  .hero{padding-block:clamp(44px,7vw,76px) clamp(28px,5vw,48px);position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:-20% -10% auto 40%;height:140%;pointer-events:none;
-    background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 16%,transparent),transparent)}
-  .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:center}
-  @media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
-  .hero .eyebrow{margin-bottom:18px}
-  .hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem);line-height:1.02;font-weight:700;max-width:16ch}
-  .hero-shot{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);
-    background:var(--console);box-shadow:0 30px 60px -28px rgba(10,20,40,.55),0 0 0 1px rgba(255,255,255,.03) inset}
-  .hero-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .6s ease}
-  .hero-shot:hover img{transform:scale(1.03)}
-  .hero-tag{position:absolute;left:14px;bottom:14px;display:flex;gap:10px;align-items:center;
-    font-family:var(--mono);font-size:.74rem;color:#dfe6f0;padding:7px 12px;border-radius:9px;
-    background:rgba(8,11,16,.72);backdrop-filter:blur(6px)}
-  .hero-tag b{color:#7cb4ff;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.68rem}
-  .hero h1 .hl{color:var(--accent)}
-  .lede{margin-top:20px;max-width:62ch;font-size:clamp(1rem,2.4vw,1.15rem);color:var(--muted)}
-  .cta-row{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
-  .btn{font-family:var(--mono);font-size:.86rem;font-weight:500;text-decoration:none;cursor:pointer;
-    padding:12px 18px;border-radius:9px;border:1px solid transparent;display:inline-flex;align-items:center;gap:8px}
-  .btn.primary{background:var(--accent);color:#fff}
-  .btn.primary:hover{filter:brightness(1.07)}
-  .btn.ghost{border-color:var(--line);color:var(--fg)}
-  .btn.ghost:hover{background:var(--panel-2)}
-  .counts{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px 36px}
-  .count{display:flex;align-items:baseline;gap:9px}
-  .count b{font-family:var(--disp);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
-  .count span{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
-
-  /* stack strip */
-  .strip{border-block:1px solid var(--line);background:var(--panel)}
-  .strip .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding-block:16px}
-  .strip .wrap + .wrap{border-top:1px solid var(--line)}
-  .strip .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-  .chip{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
-  .chip b{color:var(--fg);font-weight:600}
-
-  /* sections */
-  section{padding-block:clamp(40px,6vw,68px)}
-  .band{background:var(--panel-2);border-block:1px solid var(--line)}
-  .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:26px}
-  .sechead h2{font-size:clamp(1.5rem,3.6vw,2.2rem);font-weight:600}
-  .sechead p{color:var(--muted);max-width:46ch;font-size:.95rem}
-
-  /* system cards */
-  .systems{display:flex;flex-direction:column;gap:22px}
-  .sys{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;
-    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
-  @media (max-width:820px){.sys{grid-template-columns:1fr}}
-  .sys-body{padding:clamp(20px,3vw,30px);min-width:0;display:flex;flex-direction:column;gap:16px}
-  .sys-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-  .sys-no{font-family:var(--mono);font-size:.74rem;color:var(--accent);letter-spacing:.14em}
-  .sys-meta{font-family:var(--mono);font-size:.72rem;color:var(--faint)}
-  .sys h3{font-size:1.55rem;font-weight:700;margin-top:-6px}
-  .sys .desc{color:var(--muted);font-size:.95rem;max-width:56ch}
-  .feat{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-  .feat li{font-family:var(--mono);font-size:.8rem;display:flex;gap:10px;align-items:flex-start;min-width:0}
-  .feat li::before{content:"▹";color:var(--accent);flex:none}
-  details.code{border:1px solid var(--line);border-radius:10px;background:var(--panel-2);min-width:0}
-  details.code summary{cursor:pointer;font-family:var(--mono);font-size:.78rem;color:var(--fg);
-    padding:10px 14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
-  details.code summary::-webkit-details-marker{display:none}
-  details.code summary::after{content:"+";color:var(--accent)}
-  details.code[open] summary::after{content:"–"}
-  details.code summary span{color:var(--faint)}
-  pre{margin:0;overflow-x:auto;font-family:var(--mono);font-size:.76rem;line-height:1.6;tab-size:4}
-  details.code pre{padding:0 14px 14px;color:var(--fg)}
-  .k{color:var(--accent);font-weight:600}
-  .s{color:var(--signal)}
-  .c{color:var(--faint);font-style:italic}
-
-  /* studio test log */
-  .log{background:var(--console);color:var(--console-fg);border-left:1px solid var(--line);
-    display:flex;flex-direction:column;min-width:0}
-  @media (max-width:820px){.log{border-left:0;border-top:1px solid var(--line)}}
-  .log-head{display:flex;justify-content:space-between;gap:10px;align-items:center;
-    padding:12px 16px;border-bottom:1px solid var(--console-line);font-family:var(--mono);font-size:.72rem;color:var(--console-dim)}
-  .log-head .live{display:flex;align-items:center;gap:7px;color:var(--console-ok)}
-  .log-head .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--console-ok)}
-  .log pre{padding:14px 16px 18px;font-size:.74rem;line-height:1.75;flex:1}
-  .log .cmd{color:var(--console-key)}
-  .log .dim{color:var(--console-dim)}
-  .log .okc{color:var(--console-ok)}
-  .log .warn{color:var(--console-warn)}
-
-  /* full module source under each system */
-  .src{grid-column:1/-1;border-top:1px solid var(--line);background:var(--console);color:var(--console-fg);min-width:0}
-  .src summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;
-    padding:12px 16px;font-family:var(--mono);font-size:.74rem;color:var(--console-dim)}
-  .src summary::-webkit-details-marker{display:none}
-  .src summary b{color:var(--console-fg);font-weight:600}
-  .src summary > span:first-child::before{content:"+ ";color:var(--console-key)}
-  .src[open] summary > span:first-child::before{content:"– "}
-  .src[open] summary{border-bottom:1px solid var(--console-line)}
-  .src-body{display:grid;grid-template-columns:auto minmax(0,1fr);max-height:520px;overflow:auto;overscroll-behavior:contain}
-  .src-body pre{overflow:visible;font-size:.74rem;line-height:1.65;padding-block:14px 18px}
-  .src-ln{position:sticky;left:0;padding-inline:14px 12px;text-align:right;color:var(--console-dim);
-    background:var(--console);border-right:1px solid var(--console-line);user-select:none}
-  .src-code{padding-inline:16px 24px}
-  .src .k{color:var(--console-key)}
-  .src .s{color:var(--console-str)}
-  .src .c{color:var(--console-dim)}
-  .src .n{color:var(--console-ok)}
-  .src .f{color:#fff;font-weight:600}
-
-  /* exploit table */
-  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-  table{width:100%;border-collapse:collapse;min-width:640px}
-  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.9rem}
-  th{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:500;background:var(--panel-2)}
-  tr:last-child td{border-bottom:0}
-  td.sys-cell{font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
-  .pill{display:inline-block;font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.06em;
-    padding:3px 8px;border-radius:999px;margin-right:8px;white-space:nowrap}
-  .pill.blocked{background:var(--ok-weak);color:var(--ok)}
-  .pill.patched{background:var(--signal-weak);color:var(--signal)}
-  .tablenote{margin-top:14px;font-size:.88rem;color:var(--muted);max-width:70ch}
-
-  /* blender */
-  .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  @media (max-width:760px){.gallery{grid-template-columns:1fr}}
-  .render{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);
-    display:flex;flex-direction:column;min-width:0}
-  .render.wide{grid-column:1/-1}
-  .shot{position:relative}
-  .render .shot{overflow:hidden}
-  .render .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--console);
-    cursor:zoom-in;transition:transform .6s ease}
-  .render .shot:hover img{transform:scale(1.02)}
-  .views .expand{font-size:.85rem;padding:6px 9px}
-  .details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border-top:1px solid var(--line)}
-  .detail{position:relative;display:block;padding:0;border:0;margin:0;cursor:zoom-in;overflow:hidden;background:var(--console)}
-  .detail img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;transition:transform .5s ease}
-  .detail:hover img{transform:scale(1.05)}
-  .detail span{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:.7rem;color:#dfe6f0;
-    padding:4px 9px;border-radius:7px;background:rgba(8,11,16,.72);backdrop-filter:blur(6px)}
-  .group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:8px 0 16px;padding-top:6px}
-  .gallery + .group-head{margin-top:40px}
-  .group-no{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
-  .group-head h3{font-size:1.25rem;font-weight:600}
-  .group-note{font-family:var(--mono);font-size:.76rem;color:var(--faint)}
-  #viewer{padding:0;border:0;background:transparent;max-width:min(1500px,96vw);max-height:96vh;overflow:visible}
-  #viewer::backdrop{background:rgba(4,6,10,.9);backdrop-filter:blur(4px)}
-  #viewer img{display:block;max-width:min(1500px,96vw);max-height:84vh;width:auto;height:auto;border-radius:12px}
-  .viewer-cap{margin-top:10px;font-family:var(--mono);font-size:.78rem;color:#c9d2df;text-align:center;max-width:90ch;margin-inline:auto}
-  .viewer-close{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;
-    font-size:1.3rem;line-height:1;background:#fff;color:#10141c;box-shadow:0 6px 18px rgba(0,0,0,.4)}
-  @media (max-width:640px){.viewer-close{top:-44px;right:0}}
-  .render[data-view="render"] .v-wire,.render[data-view="wire"] .v-render{display:none}
-  .views{position:absolute;right:12px;bottom:12px;display:flex;gap:2px;padding:3px;border-radius:9px;
-    background:rgba(8,11,16,.72);backdrop-filter:blur(6px)}
-  .views button{font:inherit;font-family:var(--mono);font-size:.72rem;cursor:pointer;border:0;border-radius:7px;
-    padding:6px 10px;background:transparent;color:#c9d2df}
-  .views button[aria-pressed="true"]{background:#fff;color:#10141c}
-  .views button:hover{color:#fff}
-  .views button[aria-pressed="true"]:hover{color:#10141c}
-  .render figcaption{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
-  .r-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
-  .r-top h3{font-size:1.2rem;font-weight:700}
-  .r-tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--signal)}
-  .render p{color:var(--muted);font-size:.9rem;max-width:70ch}
-  .r-stats{font-family:var(--mono);font-size:.74rem;color:var(--faint);font-variant-numeric:tabular-nums}
-  .blender-foot{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
-  @media (max-width:860px){.blender-foot{grid-template-columns:1fr}}
-  .links{display:flex;flex-direction:column;gap:10px}
-  .links a{font-family:var(--mono);font-size:.8rem;text-decoration:none;padding:11px 14px;border-radius:9px;
-    border:1px solid var(--line);background:var(--panel);display:flex;justify-content:space-between;gap:12px}
-  .links a:hover{border-color:var(--accent)}
-  .links a span{color:var(--faint)}
-  .pipeline{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:step}
-  .pipeline li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
-  .pipeline li:last-child{border-bottom:0}
-  .pipeline li::before{counter-increment:step;content:counter(step,decimal-leading-zero);
-    font-family:var(--mono);font-size:.8rem;color:var(--signal);grid-row:span 2;padding-top:2px}
-  .pipeline h3{font-size:1.05rem;font-weight:600}
-  .pipeline p{color:var(--muted);font-size:.9rem}
-  .pipeline code{font-family:var(--mono);font-size:.8em;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
-
-  /* rates + process */
-  .rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
-  .rate{border:1px solid var(--line);border-radius:13px;padding:20px 18px;background:var(--panel)}
-  .rate .tier{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
-  .rate .price{font-family:var(--disp);font-weight:700;font-size:1.5rem;margin:10px 0 4px;font-variant-numeric:tabular-nums}
-  .rate .ex{color:var(--muted);font-size:.84rem}
-  .rate.feature{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-  .steps{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-  .step .n{font-family:var(--mono);color:var(--accent);font-size:.8rem}
-  .step h3{font-size:1.05rem;font-weight:600;margin:8px 0 6px}
-  .step p{color:var(--muted);font-size:.9rem}
-  .closing{margin-top:40px;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--panel);
-    display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
-  .closing h3{font-size:1.25rem;font-weight:600}
-  .closing p{color:var(--muted);font-size:.92rem;max-width:58ch}
-
-  footer{border-top:1px solid var(--line)}
-  footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-    font-family:var(--mono);font-size:.74rem;color:var(--faint)}
-
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+<meta name="theme-color" content="#120d08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23120d08'/%3E%3Ccircle cx='16' cy='19' r='10' fill='%23f39a41'/%3E%3Cpath d='M0 23h32v9H0z' fill='%23120d08'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@500;700;900&family=Sofia+Sans:ital,wght@0,400;0,600;1,400&family=Spline+Sans+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module" src="assets/js/site.js"></script>
 </head>
 <body>
-<header>
-  <div class="wrap hbar">
-    <div class="brand"><span class="dot"></span>Littleball91</div>
-    <nav class="nav" aria-label="Sections">
-      <a href="#blender" class="hidesm">Blender</a>
-      <a href="#systems" class="hidesm">Systems</a>
-      <a href="#tested" class="hidesm">Tested</a>
-      <a href="#rates">Rates</a>
-      <button class="tgl" id="tgl" type="button" aria-label="Switch between light and dark theme">theme</button>
-    </nav>
-  </div>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top">
+  <a class="name" href="#main">Littleball91</a>
+  <nav aria-label="Main"><a href="#films">Films</a><a href="#roblox">Roblox</a><a href="#languages">Languages</a><a href="#rates">Rates</a></nav>
 </header>
 
-<div class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="eyebrow">Roblox · Luau · Server-authoritative · Blender</div>
-      <h1>Game systems built to <span class="hl">studio standard.</span></h1>
-      <p class="lede">I build Roblox game systems in strict-typed Luau: combat, player data and monetization that are modular, exploit-tested and ready to ship. Rojo + Git workflow, a README with test steps for every system, and Blender for the 3D side.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="#systems">See the systems →</a>
-        <a class="btn ghost" href="#blender">Blender work</a>
-        <a class="btn ghost" href="#rates">Rates</a>
-      </div>
-      <div class="counts" aria-label="Portfolio at a glance">
-        <div class="count"><b>3</b><span>production systems</span></div>
-        <div class="count"><b>52</b><span>strict-typed modules</span></div>
-        <div class="count"><b>40</b><span>attacks reviewed</span></div>
-        <div class="count"><b>3/3</b><span>gaps patched &amp; re-tested</span></div>
-        <div class="count"><b>9</b><span>Blender renders</span></div>
-      </div>
-    </div>
-    <a class="hero-shot" href="#blender">
-      <img src="renders/smiler.jpg" width="2400" height="1500" alt="A white, untextured roller coaster train of four cars with sculpted seats and a smiley face on the front panel, on a dark studio floor with blue rim light">
-      <span class="hero-tag"><b>Featured</b>Smiler Coaster Train · hand-modelled</span>
-    </a>
-  </div>
+<main id="main">
+<div class="reel">
+  <video src="films/reel.mp4" poster="films/perihelion.jpg" autoplay muted loop playsinline aria-label="Short clips from the three films: a ship crossing the sun, an oil rig in a storm, the Earth at night"></video>
+  <button type="button">Pause reel</button>
 </div>
 
-<div class="strip">
-  <div class="wrap">
-    <span class="lbl">Stack</span>
-    <span class="chip"><b>Luau</b> (--!strict)</span>
-    <span class="chip"><b>Rojo</b> + Git</span>
-    <span class="chip"><b>DataStores</b></span>
-    <span class="chip"><b>MarketplaceService</b></span>
-    <span class="chip"><b>AnalyticsService</b></span>
-    <span class="chip"><b>Blender</b> + Cycles</span>
-    <span class="chip"><b>Python</b> (bpy)</span>
-  </div>
-  <div class="wrap">
-    <span class="lbl">Languages</span>
-    <span class="chip"><b>Lua</b></span>
-    <span class="chip"><b>TypeScript</b></span>
-    <span class="chip"><b>JavaScript</b></span>
-    <span class="chip"><b>HTML</b></span>
-    <span class="chip"><b>CSS</b></span>
-    <span class="chip"><b>Python</b></span>
-    <span class="chip"><b>C++</b></span>
-    <span class="chip"><b>C#</b></span>
-    <span class="chip"><b>C</b></span>
-    <span class="chip"><b>Java</b></span>
-    <span class="chip"><b>Kotlin</b></span>
-  </div>
-</div>
+<section class="intro">
+  <h1>Systems for Roblox. Films in&nbsp;Blender.</h1>
+  <p class="lead">I'm Littleball91. I write combat, saving, shops and networking for Roblox games, and tools for them in a lot of other languages. Everything here is open source, and most of it is running in this page.</p>
+  <p class="billing" aria-label="What's on this page">
+    <a href="#coaster"><small>Luau</small> Coaster</a> <a href="#walker">Walker</a> <a href="#horde">Horde</a> <a href="#packet">Packets</a> <a href="#combat">Combat</a> <a href="#data">Saving</a> <a href="#economy">Economy</a>
+    <a href="#storm"><small>GLSL and HLSL</small> North Sea Storm</a> <a href="#softbody"><small>C++</small> Soft Bodies</a> <a href="#rollback"><small>Rust</small> Rollback Netcode</a> <a href="#compiler"><small>TypeScript</small> Luau Compiler</a> <a href="#lantern"><small>Java</small> Path Tracer</a> <a href="#erosion"><small>Python</small> Erosion</a> <a href="#dungeon"><small>Lua</small> Dungeons</a> <a href="#guard"><small>C#</small> Night Guard</a> <a href="#skills"><small>HTML and CSS</small> Skill Tree</a> <a href="#retention"><small>SQL</small> Retention</a> <a href="#matchmaker"><small>Go</small> Matchmaker</a> <a href="#stage"><small>JavaScript</small> Renderer</a> <a href="#verify"><small>Bash</small> Test Runner</a>
+  </p>
+</section>
 
-<section id="blender">
-  <div class="wrap">
-    <div class="sechead">
-      <h2>Blender work</h2>
-      <p>Click any image to see it full size, or switch to Wireframe to see the mesh.</p>
-    </div>
-
-    <div class="gallery">
-      <figure class="render wide" data-view="render">
-        <div class="shot">
-          <img class="v-render" src="renders/smiler.jpg" width="2400" height="1500" alt="A white, untextured roller coaster train of four cars with sculpted seats and a smiley face on the front panel, on a dark studio floor with blue rim light" loading="lazy">
-          <img class="v-wire" src="renders/smiler-wire.jpg" width="1600" height="1000" alt="The coaster train in grey clay with a wireframe overlay showing its mesh topology" loading="lazy">
-          <div class="views" role="group" aria-label="Smiler Coaster Train view">
-            <button type="button" data-show="render" aria-pressed="true">Render</button>
-            <button type="button" data-show="wire" aria-pressed="false">Wireframe</button>
-            <button type="button" class="expand" aria-label="View full size">⤢</button>
-          </div>
-        </div>
-        <div class="details">
-          <button type="button" class="detail"><img src="renders/smiler-seats.jpg" width="1600" height="1000" alt="Close-up of the coaster seats with their restraints and grab handles" loading="lazy"><span>Seats &amp; restraints</span></button>
-          <button type="button" class="detail"><img src="renders/smiler-wheels.jpg" width="1600" height="1000" alt="Close-up of a coaster wheel bogie with its wheels, brackets and bolts" loading="lazy"><span>Wheel bogie</span></button>
-        </div>
-        <figcaption>
-          <div class="r-top"><h3>Smiler Coaster Train</h3><span class="r-tag">Hand-modelled · Fan model</span></div>
-          <p>A fan model of The Smiler's train, built from 846 parts: four cars of sculpted seats with restraints and grab handles, the smiley front panel, and full wheel bogies down to the bolts. Shown untextured, as pure modelling.</p>
-          <div class="r-stats">11.37M tris · 846 objects · Cycles 640 samples · 2400×1500 in 19.7s</div>
-        </figcaption>
-      </figure>
-      <figure class="render wide" data-view="render">
-        <div class="shot">
-          <img class="v-render" src="renders/pistol.jpg" width="2400" height="1500" alt="A black pistol with green and red sights, a stippled grip, an under-rail flashlight and a long suppressor, standing beside its ejected magazine on a dark studio floor with blue rim light" loading="lazy">
-          <img class="v-wire" src="renders/pistol-wire.jpg" width="1600" height="1000" alt="The pistol in grey clay with a wireframe overlay showing its mesh topology" loading="lazy">
-          <div class="views" role="group" aria-label="Suppressed Pistol view">
-            <button type="button" data-show="render" aria-pressed="true">Render</button>
-            <button type="button" data-show="wire" aria-pressed="false">Wireframe</button>
-            <button type="button" class="expand" aria-label="View full size">⤢</button>
-          </div>
-        </div>
-        <div class="details">
-          <button type="button" class="detail"><img src="renders/pistol-sights.jpg" width="1600" height="1000" alt="Close-up of the pistol's serrated slide and glowing green rear sights" loading="lazy"><span>Slide &amp; sights</span></button>
-          <button type="button" class="detail"><img src="renders/pistol-light.jpg" width="1600" height="1000" alt="Close-up of the under-rail flashlight and its knurled cap" loading="lazy"><span>Flashlight</span></button>
-        </div>
-        <figcaption>
-          <div class="r-top"><h3>Suppressed Pistol</h3><span class="r-tag">Hand-modelled · Hard surface</span></div>
-          <p>A serrated slide with green and red sights, a stippled grip, an under-rail flashlight, a suppressor and an ejected magazine, all modelled by hand.</p>
-          <div class="r-stats">34,146 tris · 20 objects · 19 materials · Cycles 640 samples · 2400×1500 in 11.0s</div>
-        </figcaption>
-      </figure>
-      <figure class="render" data-view="render">
-        <div class="shot">
-          <img class="v-render" src="renders/crown.jpg" width="2400" height="1500" alt="A gold crown with pearl-beaded arches under an orb and cross, set with faceted rubies, sapphires and emeralds, resting on a velvet cushion" loading="lazy">
-          <img class="v-wire" src="renders/crown-wire.jpg" width="1600" height="1000" alt="The crown scene in grey clay with a wireframe overlay showing its mesh topology" loading="lazy">
-          <div class="views" role="group" aria-label="Golden Crown view">
-            <button type="button" data-show="render" aria-pressed="true">Render</button>
-            <button type="button" data-show="wire" aria-pressed="false">Wireframe</button>
-            <button type="button" class="expand" aria-label="View full size">⤢</button>
-          </div>
-        </div>
-        <figcaption>
-          <div class="r-top"><h3>Golden Crown</h3><span class="r-tag">Shop item</span></div>
-          <p>Hammered gold with four pearl-beaded arches under an orb and cross, faceted gems in bezel settings and rows of pearls, on a piped velvet cushion with tassels.</p>
-          <div class="r-stats">62,038 tris · 7 materials · 2400×1500 in 16.2s</div>
-        </figcaption>
-      </figure>
-      <figure class="render" data-view="render">
-        <div class="shot">
-          <img class="v-render" src="renders/sword.jpg" width="2400" height="1500" alt="A sword with glowing blue runes in its blade, a curved gold crossguard and a gem pommel, stuck in a mossy stone under hazy light beams and floating embers" loading="lazy">
-          <img class="v-wire" src="renders/sword-wire.jpg" width="1600" height="1000" alt="The sword scene in grey clay with a wireframe overlay showing its mesh topology" loading="lazy">
-          <div class="views" role="group" aria-label="Iron Sword view">
-            <button type="button" data-show="render" aria-pressed="true">Render</button>
-            <button type="button" data-show="wire" aria-pressed="false">Wireframe</button>
-            <button type="button" class="expand" aria-label="View full size">⤢</button>
-          </div>
-        </div>
-        <figcaption>
-          <div class="r-top"><h3>Iron Sword</h3><span class="r-tag">Shop item</span></div>
-          <p>A fullered blade with glowing inlaid runes, curved gold quillons, a spiral-wrapped grip and a gem-set pommel, in a mossy stone under volumetric light.</p>
-          <div class="r-stats">11,820 tris · 5 materials · 2400×1500 in 45.7s</div>
-        </figcaption>
-      </figure>
-      <figure class="render" data-view="render">
-        <div class="shot">
-          <img class="v-render" src="renders/spinner.jpg" width="2400" height="1500" alt="A grey, untextured spinning roller coaster car with a sculpted front, four seats with lap bars and a turntable chassis, on a dark studio floor" loading="lazy">
-          <div class="views" role="group" aria-label="Spinning Coaster Car view">
-            <button type="button" class="expand" aria-label="View full size">⤢</button>
-          </div>
-        </div>
-        <div class="details">
-          <button type="button" class="detail"><img src="renders/spinner-seats.jpg" width="1600" height="1000" alt="Close-up of the spinning car's seats and lap bars with their grab handles" loading="lazy"><span>Seats &amp; lap bars</span></button>
-          <button type="button" class="detail"><img src="renders/spinner-arch.jpg" width="1600" height="1000" alt="Close-up of the car's front arch with its grab bars and round badge" loading="lazy"><span>Front arch</span></button>
-        </div>
-        <figcaption>
-          <div class="r-top"><h3>Spinning Coaster Car</h3><span class="r-tag">Ride vehicle</span></div>
-          <p>A spinning coaster car with a sculpted front fascia, four seats with lap bars and a turntable chassis, shown untextured.</p>
-          <div class="r-stats">1.86M tris · 99 objects · Cycles 640 samples · 2400×1500 in 13.0s</div>
-        </figcaption>
-      </figure>
-      <figure class="render" data-view="render">
-        <div class="shot">
-          <img class="v-render" src="renders/button.jpg" width="2400" height="1500" alt="A glossy green round button with a ribbed ring, set on a black square base plate" loading="lazy">
-          <div class="views" role="group" aria-label="Arcade Button view">
-            <button type="button" class="expand" aria-label="View full size">⤢</button>
-          </div>
-        </div>
-        <div class="details">
-          <button type="button" class="detail"><img src="renders/button-ridges.jpg" width="1600" height="1000" alt="Close-up of the ribs around the green button's edge" loading="lazy"><span>Ribbed ring</span></button>
-          <button type="button" class="detail"><img src="renders/button-edge.jpg" width="1600" height="1000" alt="Low close-up of the ribbed ring where it meets the black base plate" loading="lazy"><span>Base</span></button>
-        </div>
-        <figcaption>
-          <div class="r-top"><h3>Arcade Button</h3><span class="r-tag">Prop</span></div>
-          <p>A glossy green button with a ribbed ring, set on a black base plate.</p>
-          <div class="r-stats">246,264 tris · Cycles 640 samples · 2400×1500 in 11.4s</div>
-        </figcaption>
-      </figure>
-      <figure class="render" data-view="render">
-        <div class="shot">
-          <img class="v-render" src="renders/gate.jpg" width="2400" height="1500" alt="A black steel gate with a square mesh panel, hinges and capped round posts" loading="lazy">
-          <div class="views" role="group" aria-label="Mesh Gate view">
-            <button type="button" class="expand" aria-label="View full size">⤢</button>
-          </div>
-        </div>
-        <div class="details">
-          <button type="button" class="detail"><img src="renders/gate-mesh.jpg" width="1600" height="1000" alt="Close-up of the welded square mesh, receding into blur" loading="lazy"><span>Mesh panel</span></button>
-          <button type="button" class="detail"><img src="renders/gate-cap.jpg" width="1600" height="1000" alt="Close-up of a capped post at the corner of the gate frame" loading="lazy"><span>Post cap</span></button>
-        </div>
-        <figcaption>
-          <div class="r-top"><h3>Mesh Gate</h3><span class="r-tag">Prop</span></div>
-          <p>A black steel gate with a welded mesh panel, hinges and capped posts.</p>
-          <div class="r-stats">234,408 tris · Cycles 640 samples · 2400×1500 in 9.7s</div>
-        </figcaption>
-      </figure>
-      <figure class="render" data-view="render">
-        <div class="shot">
-          <img class="v-render" src="renders/panel.jpg" width="2400" height="1500" alt="A grey, untextured control box with two round buttons, label recesses and screws in each corner" loading="lazy">
-          <div class="views" role="group" aria-label="Control Panel view">
-            <button type="button" class="expand" aria-label="View full size">⤢</button>
-          </div>
-        </div>
-        <div class="details">
-          <button type="button" class="detail"><img src="renders/panel-button.jpg" width="1600" height="1000" alt="Close-up of the raised round button and the label recess beside it" loading="lazy"><span>Raised button</span></button>
-          <button type="button" class="detail"><img src="renders/panel-screw.jpg" width="1600" height="1000" alt="Close-up of a screw in the corner of the control box" loading="lazy"><span>Corner screw</span></button>
-        </div>
-        <figcaption>
-          <div class="r-top"><h3>Control Panel</h3><span class="r-tag">Prop</span></div>
-          <p>A two-button control box with screw-fixed corners and label recesses, shown untextured.</p>
-          <div class="r-stats">1.80M tris · 24 objects · Cycles 640 samples · 2400×1500 in 11.2s</div>
-        </figcaption>
-      </figure>
-      <figure class="render wide" data-view="render">
-        <div class="shot">
-          <img class="v-render" src="renders/potion.jpg" width="2400" height="1500" alt="A wax-sealed glass flask of clear ruby-red potion with a parchment label and twine, beside gold coins and a blue gem on a walnut table, with warm lights blurred behind" loading="lazy">
-          <img class="v-wire" src="renders/potion-wire.jpg" width="1600" height="1000" alt="The potion scene in grey clay with a wireframe overlay showing its mesh topology" loading="lazy">
-          <div class="views" role="group" aria-label="Health Potion view">
-            <button type="button" data-show="render" aria-pressed="true">Render</button>
-            <button type="button" data-show="wire" aria-pressed="false">Wireframe</button>
-            <button type="button" class="expand" aria-label="View full size">⤢</button>
-          </div>
-        </div>
-        <figcaption>
-          <div class="r-top"><h3>Health Potion</h3><span class="r-tag">Shop item</span></div>
-          <p>Lathed glass with real wall thickness and a clear ruby liquid rendered as a volume, sealed with dripping wax, tied with twine and labelled, beside the game's Coins and a Gem.</p>
-          <div class="r-stats">75,312 tris · 10 materials · Cycles 640 samples · 2400×1500 in 29.8s</div>
-        </figcaption>
-      </figure>
-    </div>
-
-    <div class="blender-foot">
-      <ol class="pipeline">
-        <li><h3>Model by hand and in code</h3><p>The pistol and coaster train are modelled by hand. The shop items are built with Blender's Python API: lofted blade sections, lathed glass, swept tubes for wraps and arches, faceted gem cuts and noise-shaped rock.</p></li>
-        <li><h3>Material &amp; light</h3><p>The shop items are fully procedural, with no image textures: hammered gold, brushed steel, velvet, cork, walnut grain and mossy stone. Three-point lighting, reflection cards, and spotlights through haze.</p></li>
-        <li><h3>Render &amp; finish</h3><p>Cycles on the GPU with OptiX at 640 samples, denoised, then finished in Blender's compositor with bloom and a vignette. Close-ups use a long lens and shallow depth of field.</p></li>
-        <li><h3>Topology</h3><p>The hand-modelled pieces and shop items also render as clay with a wireframe overlay, so the modelling holds up to a close look. Switch an image above to Wireframe to see it.</p></li>
-      </ol>
-      <div class="links">
-        <a href="https://github.com/fornorharry/fornorharry.github.io/blob/main/blender/build_scenes.py">Read the build script <span>Python · bpy</span></a>
-        <a href="https://github.com/fornorharry/fornorharry.github.io/blob/main/blender/render_own_model.py">Studio render script <span>Python · bpy</span></a>
-        <a href="https://github.com/fornorharry/fornorharry.github.io/raw/main/blender/potion.blend">potion.blend <span>Blender 5.1</span></a>
-        <a href="https://github.com/fornorharry/fornorharry.github.io/raw/main/blender/sword.blend">sword.blend <span>Blender 5.1</span></a>
-        <a href="https://github.com/fornorharry/fornorharry.github.io/raw/main/blender/crown.blend">crown.blend <span>Blender 5.1</span></a>
-      </div>
-    </div>
+<section class="films" id="films">
+  <h2>Films</h2>
+  <article class="film first">
+    <video controls preload="none" playsinline poster="films/end-of-a-world.jpg" src="films/end-of-a-world.mp4" aria-label="The End of a World, full film"></video>
+    <div><h3>The End of a World</h3><p>2 min 50 s. A cinematic inspired by Avengers: Doomsday, made in Blender.</p>
+    <p class="fine">An unofficial fan production, not affiliated with or endorsed by Marvel Studios. Music: “The End of the World” by Sienna Spiro. Earth imagery: NASA.</p></div>
+  </article>
+  <div class="pair">
+    <article class="film">
+      <video controls preload="none" playsinline poster="films/perihelion.jpg" src="films/perihelion.mp4" aria-label="Perihelion, teaser"></video>
+      <div><h3>Perihelion</h3><p>35 s teaser. The ship Meridian, far too close to the sun.</p></div>
+    </article>
+    <article class="film">
+      <video controls preload="none" playsinline poster="films/north-sea.jpg" src="films/north-sea.mp4" aria-label="North Sea, full film"></video>
+      <div><h3>North Sea</h3><p>1 min. An oil rig, a storm, and something under the water.</p></div>
+    </article>
   </div>
 </section>
 
-<dialog id="viewer" aria-label="Full size image">
-  <button type="button" class="viewer-close" aria-label="Close">×</button>
-  <img alt="">
-  <p class="viewer-cap"></p>
-</dialog>
+<section class="roblox" id="roblox">
+  <div class="wrap head">
+    <h2>For Roblox</h2>
+    <p class="lead">The first four run live below. The page compiles the same <code>.luau</code> files you'd put in your game and runs them in your browser.</p>
+  </div>
 
-<section id="systems">
-  <div class="wrap">
-    <div class="sechead">
-      <h2>Flagship systems</h2>
-      <p>Each one is server-authoritative, typed, and ships with a README. The logs beside each system are results from real Studio test runs, and under each one is the full source of one of its modules.</p>
+  <article class="scene" id="coaster" data-demo="coaster">
+    <canvas aria-label="A roller coaster over the sea at night. Drag its white points to reshape it."></canvas>
+    <div class="wrap about">
+      <h3>A coaster you can bend</h3>
+      <div>
+        <p>Drag any white point. The track, its banking and the ride rebuild as you move it. Three trains share the circuit using block signals, like real parks, so they can't hit each other even when you stop them halfway up a loop.</p>
+        <p class="do"><button type="button" data-do>Ride the front car</button><button type="button" data-do>Emergency stop</button><button type="button" data-do>Reset the track</button><output></output></p>
+        <p class="src"><button type="button" data-src="systems/luau/coaster/src/Coaster.luau systems/luau/coaster/src/Track.luau systems/luau/coaster/src/Layouts.luau systems/luau/coaster/tests/Coaster.spec.luau">Read the source</button></p>
+      </div>
     </div>
-    <div class="systems">
-
-      <article class="sys">
-        <div class="sys-body">
-          <div class="sys-top"><span class="sys-no">SYSTEM 01</span><span class="sys-meta">21 modules · Rojo project</span></div>
-          <h3>Combat</h3>
-          <p class="desc">Server-authoritative melee combat. The client asks to attack and the server decides what got hit, with hit-stop and camera feel layered on top.</p>
-          <ul class="feat">
-            <li>4-hit M1 combo with a reset window and final-hit knockback</li>
-            <li>Ground Slam: area damage, knockback and its own 8s cooldown</li>
-            <li>Server hitboxes with range, line-of-sight and spawn-protection checks</li>
-            <li>Hit-stun that cancels the target's own windup</li>
-            <li>Teleport-strike guard, tuned from measured movement speeds</li>
-            <li>Hit-stop, hit flash, camera kick and FOV punch, each switchable in Config</li>
-          </ul>
-          <details class="code">
-            <summary>Teleport-strike guard <span>MovementGuard.luau</span></summary>
-<pre><span class="c">-- Covered more than MaxTravel studs within the window: a teleport, not running.</span>
-<span class="k">if</span> flatDistance(root.Position, samples[1].Position) &gt; settings.MaxTravel <span class="k">then</span>
-	<span class="k">local</span> state = PlayerState.Get(player)
-	<span class="k">if</span> state <span class="k">then</span>
-		state.SuspectUntil = now + settings.Lockout
-	<span class="k">end</span>
-	<span class="c">-- Fresh window, so one teleport counts once.</span>
-	history.Samples = { { Time = now, Position = root.Position } }
-<span class="k">end</span></pre>
-          </details>
-        </div>
-        <div class="log" aria-label="Combat test results">
-          <div class="log-head"><span class="live">Studio test run</span><span>Output</span></div>
-<pre><span class="cmd">&gt; 4-hit combo on a test dummy</span>
-  dummy hp 200 → 192 → 184 → 174 → 160
-  <span class="dim">damage 8 · 8 · 10 · 14, final hit knocks back</span>
-<span class="cmd">&gt; teleport 36 studs, swing 0.3s later</span>
-  <span class="warn">[Combat] Rejected: M1 moved too fast</span>
-<span class="cmd">&gt; same spot after the 1.5s lockout</span>
-  <span class="okc">dummy hp 200 → 192</span>
-<span class="cmd">&gt; 50 attack requests in one frame</span>
-  <span class="okc">0 accepted</span> <span class="dim">· 5 cooldown · 45 rate limited</span>
-<span class="cmd">&gt; camera after shake + kick + FOV punch</span>
-  FOV 70 → 74.48 → <span class="okc">70.00</span> <span class="dim">· drift 0.000°</span></pre>
-        </div>
-        <details class="src" open>
-          <summary><span><b>LagCompensation.luau</b> · Lag compensation</span><span>server · 242 lines · --!strict</span></summary>
-          <div class="src-body"><pre class="src-ln" aria-hidden="true">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53
-54
-55
-56
-57
-58
-59
-60
-61
-62
-63
-64
-65
-66
-67
-68
-69
-70
-71
-72
-73
-74
-75
-76
-77
-78
-79
-80
-81
-82
-83
-84
-85
-86
-87
-88
-89
-90
-91
-92
-93
-94
-95
-96
-97
-98
-99
-100
-101
-102
-103
-104
-105
-106
-107
-108
-109
-110
-111
-112
-113
-114
-115
-116
-117
-118
-119
-120
-121
-122
-123
-124
-125
-126
-127
-128
-129
-130
-131
-132
-133
-134
-135
-136
-137
-138
-139
-140
-141
-142
-143
-144
-145
-146
-147
-148
-149
-150
-151
-152
-153
-154
-155
-156
-157
-158
-159
-160
-161
-162
-163
-164
-165
-166
-167
-168
-169
-170
-171
-172
-173
-174
-175
-176
-177
-178
-179
-180
-181
-182
-183
-184
-185
-186
-187
-188
-189
-190
-191
-192
-193
-194
-195
-196
-197
-198
-199
-200
-201
-202
-203
-204
-205
-206
-207
-208
-209
-210
-211
-212
-213
-214
-215
-216
-217
-218
-219
-220
-221
-222
-223
-224
-225
-226
-227
-228
-229
-230
-231
-232
-233
-234
-235
-236
-237
-238
-239
-240
-241
-242</pre><pre class="src-code"><code><span class="c">--!strict</span>
-<span class="c">-- Lag compensation for hit detection. A client sees everyone else slightly in the past:</span>
-<span class="c">-- the target's position had to travel from the server to the attacker, the attacker's</span>
-<span class="c">-- request had to travel back, and Roblox renders other characters a little behind on top</span>
-<span class="c">-- of that to keep their movement smooth. So a swing that clearly connects on the</span>
-<span class="c">-- attacker's screen can miss on the server, where the target has already moved on.</span>
-<span class="c">--</span>
-<span class="c">-- This keeps a short history of where every tracked rig has been, and checks a hit</span>
-<span class="c">-- against where the targets were when the attacker actually saw them. The rewind is</span>
-<span class="c">-- capped, so claiming a huge ping can't reach someone who walked away a second ago.</span>
-<span class="c">--</span>
-<span class="c">-- Each rig's history is a fixed-size ring buffer. Recording is a couple of field writes</span>
-<span class="c">-- per rig per frame, and after the first lap nothing new is allocated.</span>
-<span class="c">--</span>
-<span class="c">-- To use it, call LagCompensation.Box where CombatService calls Hitbox.Box, passing</span>
-<span class="c">-- LagCompensation.ViewTime(player, os.clock()) as the time.</span>
-
-<span class="k">local</span> CollectionService = game:GetService(<span class="s">"CollectionService"</span>)
-<span class="k">local</span> Players = game:GetService(<span class="s">"Players"</span>)
-<span class="k">local</span> ReplicatedStorage = game:GetService(<span class="s">"ReplicatedStorage"</span>)
-<span class="k">local</span> RunService = game:GetService(<span class="s">"RunService"</span>)
-
-<span class="k">local</span> Config = require(ReplicatedStorage.Combat.Config)
-<span class="k">local</span> Types = require(ReplicatedStorage.Combat.Types)
-<span class="k">local</span> Rig = require(script.Parent.Rig)
-
-<span class="c">-- The furthest back a hit may be checked, in seconds. Raising it is kinder to players on</span>
-<span class="c">-- bad connections, and to exploiters faking a bad connection.</span>
-<span class="k">local</span> MAX_REWIND = <span class="n">0.35</span>
-<span class="c">-- Roughly how far behind the server a client renders other characters, on top of ping.</span>
-<span class="k">local</span> INTERPOLATION_DELAY = <span class="n">0.1</span>
-<span class="c">-- Samples kept per rig. At the server's 60 Hz that's 0.8s, well past MAX_REWIND even</span>
-<span class="c">-- through a run of slow frames.</span>
-<span class="k">local</span> CAPACITY = <span class="n">48</span>
-<span class="c">-- A root is a single point, but a body is about 4 x 5 x 2 studs. The query box grows by</span>
-<span class="c">-- this much on each side, so a hit on a shoulder still counts.</span>
-<span class="k">local</span> BODY_HALF = Vector3.new(<span class="n">2</span>, <span class="n">2.5</span>, <span class="n">1</span>)
-<span class="c">-- Players' characters are tracked automatically. NPCs and test dummies opt in with this tag.</span>
-<span class="k">local</span> TAG = <span class="s">"LagCompensated"</span>
-
-<span class="k">type</span> Sample = { Time: number, CFrame: CFrame }
-<span class="k">type</span> Track = {
-	Root: BasePart?, <span class="c">-- the root the samples belong to; a new one (respawn) clears them</span>
-	Samples: { Sample },
-	Head: number, <span class="c">-- slot of the newest sample</span>
-	Count: number, <span class="c">-- samples held, up to CAPACITY</span>
-	Connection: RBXScriptConnection?,
-}
-<span class="k">type</span> Candidate = { Rig: Types.LiveRig, Position: Vector3, Distance: number }
-
-<span class="k">local</span> LagCompensation = {}
-
-<span class="k">local</span> tracks: { [Model]: Track } = {}
-
-<span class="c">-- Logical index 1 is the oldest sample held and Count the newest, wherever they sit in</span>
-<span class="c">-- the ring.</span>
-<span class="k">local</span> <span class="k">function</span> <span class="f">sampleAt</span>(track: Track, index: number): Sample
-	<span class="k">return</span> track.Samples[(track.Head - track.Count + index - <span class="n">1</span>) % CAPACITY + <span class="n">1</span>]
-<span class="k">end</span>
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">record</span>(track: Track, root: BasePart, now: number)
-	<span class="k">local</span> head = track.Head % CAPACITY + <span class="n">1</span>
-	<span class="k">local</span> slot = track.Samples[head]
-	<span class="c">-- Once the ring has wrapped, the oldest sample is overwritten in place.</span>
-	<span class="k">if</span> slot <span class="k">then</span>
-		slot.Time = now
-		slot.CFrame = root.CFrame
-	<span class="k">else</span>
-		track.Samples[head] = { Time = now, CFrame = root.CFrame }
-	<span class="k">end</span>
-	track.Head = head
-	track.Count = math.min(track.Count + <span class="n">1</span>, CAPACITY)
-<span class="k">end</span>
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">step</span>()
-	<span class="k">local</span> now = os.clock()
-	<span class="k">for</span> model, track <span class="k">in</span> tracks <span class="k">do</span>
-		<span class="k">local</span> rig = Rig.GetLive(model)
-		<span class="k">if</span> <span class="k">not</span> rig <span class="k">then</span>
-			<span class="c">-- Dead or out of the world. The next life may start somewhere else entirely,</span>
-			<span class="c">-- so there's nothing worth rewinding to.</span>
-			track.Count = <span class="n">0</span>
-			<span class="k">continue</span>
-		<span class="k">end</span>
-		<span class="k">if</span> track.Root ~= rig.Root <span class="k">then</span>
-			track.Root = rig.Root
-			track.Count = <span class="n">0</span>
-		<span class="k">end</span>
-		record(track, rig.Root, now)
-	<span class="k">end</span>
-<span class="k">end</span>
-
-<span class="k">function</span> <span class="f">LagCompensation</span>.<span class="f">Untrack</span>(model: Model)
-	<span class="k">local</span> track = tracks[model]
-	<span class="k">if</span> <span class="k">not</span> track <span class="k">then</span>
-		<span class="k">return</span>
-	<span class="k">end</span>
-	<span class="k">if</span> track.Connection <span class="k">then</span>
-		track.Connection:Disconnect()
-	<span class="k">end</span>
-	tracks[model] = <span class="k">nil</span>
-<span class="k">end</span>
-
-<span class="k">function</span> <span class="f">LagCompensation</span>.<span class="f">Track</span>(model: Model)
-	<span class="k">if</span> tracks[model] <span class="k">then</span>
-		<span class="k">return</span>
-	<span class="k">end</span>
-	<span class="k">local</span> track: Track = { Root = <span class="k">nil</span>, Samples = {}, Head = <span class="n">0</span>, Count = <span class="n">0</span>, Connection = <span class="k">nil</span> }
-	tracks[model] = track
-	<span class="c">-- Gone from the game for good (destroyed, or parented to nil): stop tracking it.</span>
-	track.Connection = model.AncestryChanged:Connect(<span class="k">function</span>()
-		<span class="k">if</span> <span class="k">not</span> model:IsDescendantOf(game) <span class="k">then</span>
-			LagCompensation.Untrack(model)
-		<span class="k">end</span>
-	<span class="k">end</span>)
-<span class="k">end</span>
-
-<span class="c">-- The moment, on the server's clock, whose positions the player was looking at.</span>
-<span class="k">function</span> <span class="f">LagCompensation</span>.<span class="f">ViewTime</span>(player: Player, now: number): number
-	<span class="c">-- GetNetworkPing is the full round trip: half for the positions to reach the player,</span>
-	<span class="c">-- half for their request to come back.</span>
-	<span class="k">local</span> behind = player:GetNetworkPing() + INTERPOLATION_DELAY
-	<span class="k">return</span> now - math.clamp(behind, <span class="n">0</span>, MAX_REWIND)
-<span class="k">end</span>
-
-<span class="c">-- Where a tracked rig's root was at `time`, blended between the samples either side of</span>
-<span class="c">-- it. Times past either end of the history get that end.</span>
-<span class="k">function</span> <span class="f">LagCompensation</span>.<span class="f">CFrameAt</span>(model: Model, time: number): CFrame?
-	<span class="k">local</span> track = tracks[model]
-	<span class="k">if</span> <span class="k">not</span> track <span class="k">or</span> track.Count == <span class="n">0</span> <span class="k">then</span>
-		<span class="k">return</span> <span class="k">nil</span>
-	<span class="k">end</span>
-	<span class="k">local</span> newest = sampleAt(track, track.Count)
-	<span class="k">if</span> time &gt;= newest.Time <span class="k">then</span>
-		<span class="k">return</span> newest.CFrame
-	<span class="k">end</span>
-	<span class="k">local</span> oldest = sampleAt(track, <span class="n">1</span>)
-	<span class="k">if</span> time &lt;= oldest.Time <span class="k">then</span>
-		<span class="k">return</span> oldest.CFrame
-	<span class="k">end</span>
-
-	<span class="c">-- Binary search for the pair of samples around `time`. Samples are in time order, so</span>
-	<span class="c">-- low always stays at or before it and high always after it.</span>
-	<span class="k">local</span> low, high = <span class="n">1</span>, track.Count
-	<span class="k">while</span> high - low &gt; <span class="n">1</span> <span class="k">do</span>
-		<span class="k">local</span> mid = (low + high) // <span class="n">2</span>
-		<span class="k">if</span> sampleAt(track, mid).Time &lt;= time <span class="k">then</span>
-			low = mid
-		<span class="k">else</span>
-			high = mid
-		<span class="k">end</span>
-	<span class="k">end</span>
-	<span class="k">local</span> before, after = sampleAt(track, low), sampleAt(track, high)
-	<span class="k">local</span> alpha = (time - before.Time) / (after.Time - before.Time)
-	<span class="k">return</span> before.CFrame:Lerp(after.CFrame, alpha)
-<span class="k">end</span>
-
-<span class="c">-- Every rig whose root was inside the box at `time`, nearest first. The rules are the</span>
-<span class="c">-- same as Hitbox's: alive now, not spawn-protected, within `maxRange`, not behind a wall,</span>
-<span class="c">-- at most Config.Hit.MaxTargets. Only the positions are rewound. Walls don't move, so</span>
-<span class="c">-- line of sight is checked against the world as it is now.</span>
-<span class="k">function</span> <span class="f">LagCompensation</span>.<span class="f">Box</span>(attacker: Types.LiveRig, cframe: CFrame, size: Vector3, maxRange: number, time: number): { Types.LiveRig }
-	<span class="k">local</span> half = size / <span class="n">2</span> + BODY_HALF
-	<span class="k">local</span> origin = attacker.Root.Position
-	<span class="k">local</span> candidates: { Candidate } = {}
-	<span class="c">-- Fighters don't count as walls, as in Hitbox.</span>
-	<span class="k">local</span> fighters: { Instance } = {}
-
-	<span class="k">for</span> model <span class="k">in</span> tracks <span class="k">do</span>
-		table.insert(fighters, model)
-		<span class="k">if</span> model == attacker.Model <span class="k">then</span>
-			<span class="k">continue</span>
-		<span class="k">end</span>
-		<span class="k">local</span> rig = Rig.GetLive(model)
-		<span class="k">if</span> <span class="k">not</span> rig <span class="k">or</span> Rig.IsProtected(rig) <span class="k">then</span>
-			<span class="k">continue</span>
-		<span class="k">end</span>
-		<span class="k">local</span> past = LagCompensation.CFrameAt(model, time)
-		<span class="k">if</span> <span class="k">not</span> past <span class="k">then</span>
-			<span class="k">continue</span>
-		<span class="k">end</span>
-		<span class="c">-- The rewound root in the box's own space. Inside means within half the box on</span>
-		<span class="c">-- every axis.</span>
-		<span class="k">local</span> offset = cframe:PointToObjectSpace(past.Position)
-		<span class="k">if</span> math.abs(offset.X) &gt; half.X <span class="k">or</span> math.abs(offset.Y) &gt; half.Y <span class="k">or</span> math.abs(offset.Z) &gt; half.Z <span class="k">then</span>
-			<span class="k">continue</span>
-		<span class="k">end</span>
-		<span class="k">local</span> distance = (past.Position - origin).Magnitude
-		<span class="k">if</span> distance &lt;= maxRange <span class="k">then</span>
-			table.insert(candidates, { Rig = rig, Position = past.Position, Distance = distance })
-		<span class="k">end</span>
-	<span class="k">end</span>
-
-	table.sort(candidates, <span class="k">function</span>(a: Candidate, b: Candidate): boolean
-		<span class="k">return</span> a.Distance &lt; b.Distance
-	<span class="k">end</span>)
-
-	<span class="k">local</span> wallParams = RaycastParams.new()
-	wallParams.FilterType = Enum.RaycastFilterType.Exclude
-	wallParams.FilterDescendantsInstances = fighters
-	wallParams.RespectCanCollide = <span class="k">true</span>
-
-	<span class="k">local</span> hits: { Types.LiveRig } = {}
-	<span class="k">for</span> _, candidate <span class="k">in</span> candidates <span class="k">do</span>
-		<span class="k">if</span> #hits &gt;= Config.Hit.MaxTargets <span class="k">then</span>
-			<span class="k">break</span>
-		<span class="k">end</span>
-		<span class="k">if</span> Config.Hit.LineOfSight <span class="k">and</span> workspace:Raycast(origin, candidate.Position - origin, wallParams) <span class="k">then</span>
-			<span class="k">continue</span>
-		<span class="k">end</span>
-		table.insert(hits, candidate.Rig)
-	<span class="k">end</span>
-	<span class="k">return</span> hits
-<span class="k">end</span>
-
-<span class="k">function</span> <span class="f">LagCompensation</span>.<span class="f">Start</span>()
-	<span class="k">local</span> <span class="k">function</span> <span class="f">watch</span>(player: Player)
-		player.CharacterAdded:Connect(LagCompensation.Track)
-		<span class="k">local</span> character = player.Character
-		<span class="k">if</span> character <span class="k">then</span>
-			LagCompensation.Track(character)
-		<span class="k">end</span>
-	<span class="k">end</span>
-	Players.PlayerAdded:Connect(watch)
-	<span class="k">for</span> _, player <span class="k">in</span> Players:GetPlayers() <span class="k">do</span>
-		watch(player)
-	<span class="k">end</span>
-
-	<span class="k">local</span> <span class="k">function</span> <span class="f">onTagged</span>(instance: Instance)
-		<span class="k">if</span> instance:IsA(<span class="s">"Model"</span>) <span class="k">then</span>
-			LagCompensation.Track(instance)
-		<span class="k">end</span>
-	<span class="k">end</span>
-	CollectionService:GetInstanceAddedSignal(TAG):Connect(onTagged)
-	<span class="k">for</span> _, instance <span class="k">in</span> CollectionService:GetTagged(TAG) <span class="k">do</span>
-		onTagged(instance)
-	<span class="k">end</span>
-
-	RunService.Heartbeat:Connect(step)
-<span class="k">end</span>
-
-<span class="k">return</span> LagCompensation</code></pre></div>
-        </details>
-      </article>
-
-      <article class="sys">
-        <div class="sys-body">
-          <div class="sys-top"><span class="sys-no">SYSTEM 02</span><span class="sys-meta">17 modules · Rojo project</span></div>
-          <h3>Data &amp; Saving</h3>
-          <p class="desc">Player data that is only ever live on one server, upgrades old saves cleanly, and never writes over a save it can't read.</p>
-          <ul class="feat">
-            <li>Session locking on atomic UpdateAsync, with stale-lock takeover</li>
-            <li>Versioned schema with step-by-step save migrations</li>
-            <li>Staggered autosave, save on leave, parallel save on shutdown</li>
-            <li>Exponential backoff with jitter and request-budget waits</li>
-            <li>Validated server API; owner-only replication; server-only receipts</li>
-            <li>Mock DataStore that fails on purpose, so every load path is testable in Studio</li>
-          </ul>
-          <details class="code">
-            <summary>Session lock check <span>SessionStore.luau</span></summary>
-<pre><span class="k">local</span> owner = meta.LockJobId
-<span class="k">if</span> owner <span class="k">and</span> owner ~= SESSION_ID <span class="k">then</span>
-	<span class="c">-- Another live server owns this save: write nothing, wait and retry.</span>
-	<span class="k">if</span> now - meta.LockTime &lt; session.LockExpiry <span class="k">then</span>
-		status = <span class="s">"Locked"</span>
-		<span class="k">return</span> <span class="k">nil</span>
-	<span class="k">end</span>
-	<span class="c">-- Nobody refreshed it for LockExpiry seconds: its server is gone.</span>
-	detail = <span class="s">`took over a stale lock from {owner}`</span>
-<span class="k">end</span></pre>
-          </details>
-        </div>
-        <div class="log" aria-label="Data system test results">
-          <div class="log-head"><span class="live">Studio test run</span><span>Output</span></div>
-<pre><span class="cmd">&gt; load a version 1 save</span>
-  Cash 250 → <span class="okc">Coins 250</span>, Volume 0.3 → Music 0.3 · Sfx 0.3
-  <span class="dim">migrated v1 → v3, session #8</span>
-<span class="cmd">&gt; save locked by a crashed server</span>
-  <span class="okc">took over a stale lock from crashed-server</span>
-<span class="cmd">&gt; save locked by a live server</span>
-  waiting 3s × 5 → <span class="warn">kicked after 14.6s, nothing written</span>
-<span class="cmd">&gt; every DataStore call failing</span>
-  retry in 0.9s · 1.9s · 4.2s · 10.1s
-  <span class="warn">kicked: "Nothing was lost"</span>
-<span class="cmd">&gt; AddCurrency with NaN, 1.5, -50, "Robux"</span>
-  <span class="okc">false · false · false · false</span></pre>
-        </div>
-        <details class="src" open>
-          <summary><span><b>Diff.luau</b> · Delta replication</span><span>shared · 173 lines · --!strict</span></summary>
-          <div class="src-body"><pre class="src-ln" aria-hidden="true">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53
-54
-55
-56
-57
-58
-59
-60
-61
-62
-63
-64
-65
-66
-67
-68
-69
-70
-71
-72
-73
-74
-75
-76
-77
-78
-79
-80
-81
-82
-83
-84
-85
-86
-87
-88
-89
-90
-91
-92
-93
-94
-95
-96
-97
-98
-99
-100
-101
-102
-103
-104
-105
-106
-107
-108
-109
-110
-111
-112
-113
-114
-115
-116
-117
-118
-119
-120
-121
-122
-123
-124
-125
-126
-127
-128
-129
-130
-131
-132
-133
-134
-135
-136
-137
-138
-139
-140
-141
-142
-143
-144
-145
-146
-147
-148
-149
-150
-151
-152
-153
-154
-155
-156
-157
-158
-159
-160
-161
-162
-163
-164
-165
-166
-167
-168
-169
-170
-171
-172
-173</pre><pre class="src-code"><code><span class="c">--!strict</span>
-<span class="c">-- Works out the smallest set of changes that turns one copy of a player's data into</span>
-<span class="c">-- another, and applies those changes to a copy somewhere else.</span>
-<span class="c">--</span>
-<span class="c">-- Replicator sends whole sections, so one coin earned resends the entire Currencies</span>
-<span class="c">-- table and one item picked up resends the whole Inventory. With this, the server keeps</span>
-<span class="c">-- a snapshot of what each client was last sent, diffs the live data against it, and sends</span>
-<span class="c">-- only the paths that changed. The client applies them to its copy and ends up identical.</span>
-<span class="c">--</span>
-<span class="c">-- Patches are plain tables of strings, numbers and booleans, so they cross a RemoteEvent</span>
-<span class="c">-- unchanged.</span>
-
-<span class="k">export</span> <span class="k">type</span> Key = string | number
-<span class="k">export</span> <span class="k">type</span> Patch = { Path: { Key }, Kind: <span class="s">"Set"</span>, Value: unknown } | { Path: { Key }, Kind: <span class="s">"Remove"</span> }
-<span class="k">type</span> Table = { [unknown]: unknown }
-
-<span class="c">-- Deeper than this is a bug or a cycle, not player data.</span>
-<span class="k">local</span> MAX_DEPTH = <span class="n">16</span>
-<span class="c">-- When most of a table changed, one patch that replaces it is smaller than one per key.</span>
-<span class="c">-- Only for tables with at least this many changes, so small edits stay precise.</span>
-<span class="k">local</span> COALESCE_MIN = <span class="n">4</span>
-
-<span class="k">local</span> Diff = {}
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">copy</span>(value: unknown): unknown
-	<span class="k">if</span> typeof(value) ~= <span class="s">"table"</span> <span class="k">then</span>
-		<span class="k">return</span> value
-	<span class="k">end</span>
-	<span class="k">local</span> result: Table = {}
-	<span class="k">for</span> key, child <span class="k">in</span> value :: Table <span class="k">do</span>
-		result[key] = copy(child)
-	<span class="k">end</span>
-	<span class="k">return</span> result
-<span class="k">end</span>
-
-<span class="c">-- NaN never equals itself, so without this a NaN anywhere would be reported as changed on</span>
-<span class="c">-- every single diff.</span>
-<span class="k">local</span> <span class="k">function</span> <span class="f">same</span>(a: unknown, b: unknown): boolean
-	<span class="k">return</span> a == b <span class="k">or</span> (a ~= a <span class="k">and</span> b ~= b)
-<span class="k">end</span>
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">count</span>(t: Table): number
-	<span class="k">local</span> n = <span class="n">0</span>
-	<span class="k">for</span> _ <span class="k">in</span> t <span class="k">do</span>
-		n += <span class="n">1</span>
-	<span class="k">end</span>
-	<span class="k">return</span> n
-<span class="k">end</span>
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">setPatch</span>(path: { Key }, value: unknown): Patch
-	<span class="k">return</span> { Path = table.clone(path), Kind = <span class="s">"Set"</span>, Value = copy(value) }
-<span class="k">end</span>
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">removePatch</span>(path: { Key }): Patch
-	<span class="k">return</span> { Path = table.clone(path), Kind = <span class="s">"Remove"</span> }
-<span class="k">end</span>
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">where</span>(path: { Key }): string
-	<span class="k">return</span> <span class="k">if</span> #path &gt; <span class="n">0</span> <span class="k">then</span> table.concat(path, <span class="s">"."</span>) <span class="k">else</span> <span class="s">"the root"</span>
-<span class="k">end</span>
-
-<span class="c">-- `path` is one shared stack, pushed and popped on the way down, and only copied when a</span>
-<span class="c">-- patch is actually written. A diff with no changes allocates nothing.</span>
-<span class="k">local</span> <span class="k">function</span> <span class="f">walk</span>(old: Table, new: Table, path: { Key }, out: { Patch }, depth: number)
-	<span class="k">if</span> depth &gt; MAX_DEPTH <span class="k">then</span>
-		error(<span class="s">`Diff: nested deeper than {MAX_DEPTH} at {where(path)}`</span>)
-	<span class="k">end</span>
-
-	<span class="k">for</span> key, value <span class="k">in</span> new <span class="k">do</span>
-		<span class="k">local</span> before = old[key]
-		<span class="k">if</span> same(before, value) <span class="k">then</span>
-			<span class="k">continue</span>
-		<span class="k">end</span>
-		<span class="k">if</span> typeof(key) ~= <span class="s">"string"</span> <span class="k">and</span> typeof(key) ~= <span class="s">"number"</span> <span class="k">then</span>
-			error(<span class="s">`Diff: a {typeof(key)} key under {where(path)} can't be replicated`</span>)
-		<span class="k">end</span>
-		table.insert(path, key :: Key)
-
-		<span class="k">if</span> typeof(value) == <span class="s">"table"</span> <span class="k">and</span> typeof(before) == <span class="s">"table"</span> <span class="k">then</span>
-			<span class="c">-- Both sides are tables: diff inside them, then keep whichever is smaller, the</span>
-			<span class="c">-- precise patches or one patch replacing the whole table.</span>
-			<span class="k">local</span> nested: { Patch } = {}
-			walk(before :: Table, value :: Table, path, nested, depth + <span class="n">1</span>)
-			<span class="k">if</span> #nested &gt;= COALESCE_MIN <span class="k">and</span> #nested * <span class="n">2</span> &gt;= count(value :: Table) <span class="k">then</span>
-				table.insert(out, setPatch(path, value))
-			<span class="k">else</span>
-				table.move(nested, <span class="n">1</span>, #nested, #out + <span class="n">1</span>, out)
-			<span class="k">end</span>
-		<span class="k">else</span>
-			table.insert(out, setPatch(path, value))
-		<span class="k">end</span>
-
-		table.remove(path)
-	<span class="k">end</span>
-
-	<span class="k">for</span> key <span class="k">in</span> old <span class="k">do</span>
-		<span class="k">if</span> new[key] == <span class="k">nil</span> <span class="k">then</span>
-			table.insert(path, key :: Key)
-			table.insert(out, removePatch(path))
-			table.remove(path)
-		<span class="k">end</span>
-	<span class="k">end</span>
-<span class="k">end</span>
-
-<span class="c">-- Walks to the table that holds the last key of `path`. With `create`, missing tables on</span>
-<span class="c">-- the way are made. Returns (nil, true) when there's nothing there to change, and</span>
-<span class="c">-- (nil, false) when the path runs into something that isn't a table.</span>
-<span class="k">local</span> <span class="k">function</span> <span class="f">parentOf</span>(root: Table, path: { Key }, create: boolean): (Table?, boolean)
-	<span class="k">local</span> node = root
-	<span class="k">for</span> i = <span class="n">1</span>, #path - <span class="n">1</span> <span class="k">do</span>
-		<span class="k">local</span> child = node[path[i]]
-		<span class="k">if</span> child == <span class="k">nil</span> <span class="k">then</span>
-			<span class="k">if</span> <span class="k">not</span> create <span class="k">then</span>
-				<span class="k">return</span> <span class="k">nil</span>, <span class="k">true</span>
-			<span class="k">end</span>
-			child = {}
-			node[path[i]] = child
-		<span class="k">elseif</span> typeof(child) ~= <span class="s">"table"</span> <span class="k">then</span>
-			<span class="k">return</span> <span class="k">nil</span>, <span class="k">false</span>
-		<span class="k">end</span>
-		node = child :: Table
-	<span class="k">end</span>
-	<span class="k">return</span> node, <span class="k">true</span>
-<span class="k">end</span>
-
-<span class="c">-- A deep copy that shares no tables with the original. Diff against a snapshot, never</span>
-<span class="c">-- against a table the live data still points into, or changes inside it are invisible.</span>
-<span class="k">function</span> <span class="f">Diff</span>.<span class="f">Snapshot</span>&lt;T&gt;(value: T): T
-	<span class="k">return</span> copy(value) :: any
-<span class="k">end</span>
-
-<span class="c">-- Every change that turns `old` into `new`. Neither table is modified.</span>
-<span class="k">function</span> <span class="f">Diff</span>.<span class="f">Compute</span>(old: Table, new: Table): { Patch }
-	<span class="k">local</span> out: { Patch } = {}
-	walk(old, new, {}, out, <span class="n">1</span>)
-	<span class="k">return</span> out
-<span class="k">end</span>
-
-<span class="c">-- Applies patches in order. Returns false if a path runs through something that isn't a</span>
-<span class="c">-- table, which means the two copies have drifted apart: the caller should ask for a full</span>
-<span class="c">-- resync rather than keep patching a copy that's already wrong.</span>
-<span class="k">function</span> <span class="f">Diff</span>.<span class="f">Apply</span>(target: Table, patches: { Patch }): boolean
-	<span class="k">for</span> _, patch <span class="k">in</span> patches <span class="k">do</span>
-		<span class="k">local</span> path = patch.Path
-		<span class="k">if</span> #path == <span class="n">0</span> <span class="k">then</span>
-			<span class="k">return</span> <span class="k">false</span>
-		<span class="k">end</span>
-		<span class="k">local</span> parent, ok = parentOf(target, path, patch.Kind == <span class="s">"Set"</span>)
-		<span class="k">if</span> <span class="k">not</span> ok <span class="k">then</span>
-			<span class="k">return</span> <span class="k">false</span>
-		<span class="k">end</span>
-		<span class="k">if</span> parent <span class="k">then</span>
-			<span class="k">local</span> key = path[#path]
-			<span class="k">if</span> patch.Kind == <span class="s">"Set"</span> <span class="k">then</span>
-				<span class="c">-- Copied, so the same patch list can be applied to more than one table.</span>
-				parent[key] = copy(patch.Value)
-			<span class="k">else</span>
-				parent[key] = <span class="k">nil</span>
-			<span class="k">end</span>
-		<span class="k">end</span>
-	<span class="k">end</span>
-	<span class="k">return</span> <span class="k">true</span>
-<span class="k">end</span>
-
-<span class="c">-- Server side: the patches since `snapshot`, with the snapshot moved forward to match.</span>
-<span class="c">-- Send them to the client the snapshot belongs to.</span>
-<span class="k">function</span> <span class="f">Diff</span>.<span class="f">Advance</span>(snapshot: Table, live: Table): { Patch }
-	<span class="k">local</span> patches = Diff.Compute(snapshot, live)
-	Diff.Apply(snapshot, patches)
-	<span class="k">return</span> patches
-<span class="k">end</span>
-
-<span class="k">return</span> Diff</code></pre></div>
-        </details>
-      </article>
-
-      <article class="sys">
-        <div class="sys-body">
-          <div class="sys-top"><span class="sys-no">SYSTEM 03</span><span class="sys-meta">14 modules · built on System 02</span></div>
-          <h3>Economy &amp; Monetization</h3>
-          <p class="desc">Coins, Gems, a shop, game passes and developer products. Every purchase is checked on the server, and every developer product is granted exactly once.</p>
-          <ul class="feat">
-            <li>Idempotent ProcessReceipt: a grant and its receipt are saved together</li>
-            <li>Config-driven shop where the client sends only an item id</li>
-            <li>Game passes confirmed with Roblox before any benefit applies</li>
-            <li>VIP coin multiplier through a single Earn function</li>
-            <li>Purchase analytics hook plus Roblox economy events</li>
-            <li>Catalog mistakes fail at startup, never in a player's purchase</li>
-          </ul>
-          <details class="code">
-            <summary>Exactly-once grant <span>ReceiptProcessor.luau</span></summary>
-<pre><span class="k">if</span> DataService.HasReceipt(player, receipt.PurchaseId) <span class="k">then</span>
-	<span class="c">-- Granted before: only confirm the save.</span>
-<span class="k">else</span>
-	<span class="k">if</span> <span class="k">not</span> applyGrants(player, product.Grants) <span class="k">then</span>
-		<span class="k">return</span> NOT_PROCESSED_YET
-	<span class="k">end</span>
-	<span class="c">-- Same step as the grant, so every save holds both or neither.</span>
-	DataService.RecordReceipt(player, receipt.PurchaseId)
-<span class="k">end</span>
-<span class="k">if</span> <span class="k">not</span> DataService.SaveNow(player) <span class="k">then</span>
-	<span class="k">return</span> NOT_PROCESSED_YET
-<span class="k">end</span>
-<span class="k">return</span> PURCHASE_GRANTED</pre>
-          </details>
-        </div>
-        <div class="log" aria-label="Economy test results">
-          <div class="log-head"><span class="live">Studio test run</span><span>Output</span></div>
-<pre><span class="cmd">&gt; same receipt sent twice</span>
-  PurchaseGranted · PurchaseGranted
-  <span class="okc">Gems +100, once</span>
-<span class="cmd">&gt; same receipt twice at the same time</span>
-  PurchaseGranted · NotProcessedYet
-  <span class="okc">Gems +100, once</span>
-<span class="cmd">&gt; every save failing after the grant</span>
-  NotProcessedYet × 2 <span class="dim">· never told Roblox "granted"</span>
-  <span class="okc">Gems +100, once</span>
-<span class="cmd">&gt; faked VIP purchase event</span>
-  <span class="warn">Roblox says they don't own it. Not granted</span>
-<span class="cmd">&gt; shop: Sword ×2, Crown with 0 Gems</span>
-  Ok · LimitReached · NotEnough</pre>
-        </div>
-        <details class="src" open>
-          <summary><span><b>TradeService.luau</b> · Player trading</span><span>server · 443 lines · --!strict</span></summary>
-          <div class="src-body"><pre class="src-ln" aria-hidden="true">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53
-54
-55
-56
-57
-58
-59
-60
-61
-62
-63
-64
-65
-66
-67
-68
-69
-70
-71
-72
-73
-74
-75
-76
-77
-78
-79
-80
-81
-82
-83
-84
-85
-86
-87
-88
-89
-90
-91
-92
-93
-94
-95
-96
-97
-98
-99
-100
-101
-102
-103
-104
-105
-106
-107
-108
-109
-110
-111
-112
-113
-114
-115
-116
-117
-118
-119
-120
-121
-122
-123
-124
-125
-126
-127
-128
-129
-130
-131
-132
-133
-134
-135
-136
-137
-138
-139
-140
-141
-142
-143
-144
-145
-146
-147
-148
-149
-150
-151
-152
-153
-154
-155
-156
-157
-158
-159
-160
-161
-162
-163
-164
-165
-166
-167
-168
-169
-170
-171
-172
-173
-174
-175
-176
-177
-178
-179
-180
-181
-182
-183
-184
-185
-186
-187
-188
-189
-190
-191
-192
-193
-194
-195
-196
-197
-198
-199
-200
-201
-202
-203
-204
-205
-206
-207
-208
-209
-210
-211
-212
-213
-214
-215
-216
-217
-218
-219
-220
-221
-222
-223
-224
-225
-226
-227
-228
-229
-230
-231
-232
-233
-234
-235
-236
-237
-238
-239
-240
-241
-242
-243
-244
-245
-246
-247
-248
-249
-250
-251
-252
-253
-254
-255
-256
-257
-258
-259
-260
-261
-262
-263
-264
-265
-266
-267
-268
-269
-270
-271
-272
-273
-274
-275
-276
-277
-278
-279
-280
-281
-282
-283
-284
-285
-286
-287
-288
-289
-290
-291
-292
-293
-294
-295
-296
-297
-298
-299
-300
-301
-302
-303
-304
-305
-306
-307
-308
-309
-310
-311
-312
-313
-314
-315
-316
-317
-318
-319
-320
-321
-322
-323
-324
-325
-326
-327
-328
-329
-330
-331
-332
-333
-334
-335
-336
-337
-338
-339
-340
-341
-342
-343
-344
-345
-346
-347
-348
-349
-350
-351
-352
-353
-354
-355
-356
-357
-358
-359
-360
-361
-362
-363
-364
-365
-366
-367
-368
-369
-370
-371
-372
-373
-374
-375
-376
-377
-378
-379
-380
-381
-382
-383
-384
-385
-386
-387
-388
-389
-390
-391
-392
-393
-394
-395
-396
-397
-398
-399
-400
-401
-402
-403
-404
-405
-406
-407
-408
-409
-410
-411
-412
-413
-414
-415
-416
-417
-418
-419
-420
-421
-422
-423
-424
-425
-426
-427
-428
-429
-430
-431
-432
-433
-434
-435
-436
-437
-438
-439
-440
-441
-442
-443</pre><pre class="src-code"><code><span class="c">--!strict</span>
-<span class="c">-- Player-to-player trading of items and currencies.</span>
-<span class="c">--</span>
-<span class="c">-- A trade moves through Invited -&gt; Open -&gt; Executing -&gt; Closed. What makes it safe:</span>
-<span class="c">--</span>
-<span class="c">--   * Nothing a client says about what it owns is trusted. Each offer is checked against</span>
-<span class="c">--     the player's live data when it's made, and the whole trade is checked again at the</span>
-<span class="c">--     moment it executes, since things can be spent or lost while the window is open.</span>
-<span class="c">--   * Any change to either offer clears both players' Ready and Confirmed, and nobody can</span>
-<span class="c">--     confirm for CONFIRM_DELAY seconds afterwards. That stops the classic scam of</span>
-<span class="c">--     swapping a valuable item for a cheap one just before the other player confirms.</span>
-<span class="c">--   * The swap is all or nothing. Every removal and addition runs with nothing that</span>
-<span class="c">--     yields in between, so no autosave can catch it halfway, and if any step fails the</span>
-<span class="c">--     steps before it are undone in reverse.</span>
-<span class="c">--</span>
-<span class="c">-- Both players are saved straight after the swap, in parallel. Two DataStore keys can't</span>
-<span class="c">-- be written in one atomic step, so a server crash between the two writes could still</span>
-<span class="c">-- leave one side unsaved. Saving both at once keeps that window to a single request.</span>
-<span class="c">--</span>
-<span class="c">-- Clients reach it through one RemoteFunction:</span>
-<span class="c">--   Net.Trade.OnServerInvoke = TradeService.Request</span>
-
-<span class="k">local</span> HttpService = game:GetService(<span class="s">"HttpService"</span>)
-<span class="k">local</span> Players = game:GetService(<span class="s">"Players"</span>)
-<span class="k">local</span> ReplicatedStorage = game:GetService(<span class="s">"ReplicatedStorage"</span>)
-<span class="k">local</span> ServerScriptService = game:GetService(<span class="s">"ServerScriptService"</span>)
-
-<span class="k">local</span> Template = require(ReplicatedStorage.PlayerData.Template)
-<span class="k">local</span> DataService = require(ServerScriptService.PlayerData.DataService)
-<span class="k">local</span> Log = require(script.Parent.Log)
-
-<span class="c">-- Seconds an unanswered invite stays open.</span>
-<span class="k">local</span> INVITE_TIMEOUT = <span class="n">30</span>
-<span class="c">-- Seconds after any change to an offer before either player may confirm.</span>
-<span class="k">local</span> CONFIRM_DELAY = <span class="n">3</span>
-<span class="c">-- Distinct items and currencies one side may put in.</span>
-<span class="k">local</span> MAX_OFFER_ENTRIES = <span class="n">12</span>
-<span class="c">-- Token bucket for trade requests, as in ShopService.</span>
-<span class="k">local</span> RATE_CAPACITY = <span class="n">10</span>
-<span class="k">local</span> RATE_REFILL = <span class="n">4</span>
-
-<span class="k">export</span> <span class="k">type</span> Result =
-	<span class="s">"Ok"</span>
-	| <span class="s">"NotFound"</span>
-	| <span class="s">"Busy"</span>
-	| <span class="s">"NotLoaded"</span>
-	| <span class="s">"BadRequest"</span>
-	| <span class="s">"NotOwned"</span>
-	| <span class="s">"NotReady"</span>
-	| <span class="s">"TooSoon"</span>
-	| <span class="s">"Failed"</span>
-	| <span class="s">"RateLimited"</span>
-	| <span class="s">"Error"</span>
-<span class="k">export</span> <span class="k">type</span> Offer = { Items: { [string]: number }, Currencies: { [string]: number } }
-<span class="k">export</span> <span class="k">type</span> State = <span class="s">"Invited"</span> | <span class="s">"Open"</span> | <span class="s">"Executing"</span> | <span class="s">"Closed"</span>
-<span class="c">-- What one player's client is sent to draw the trade window.</span>
-<span class="k">export</span> <span class="k">type</span> View = {
-	State: State,
-	Partner: Player,
-	Mine: Offer,
-	Theirs: Offer,
-	Ready: boolean,
-	PartnerReady: boolean,
-	Confirmed: boolean,
-	PartnerConfirmed: boolean,
-	LockedFor: number, <span class="c">-- seconds until Confirm is allowed</span>
-}
-
-<span class="k">type</span> Side = { Player: Player, Offer: Offer, Ready: boolean, Confirmed: boolean }
-<span class="k">type</span> Trade = {
-	Id: string,
-	A: Side, <span class="c">-- who sent the invite</span>
-	B: Side,
-	State: State,
-	LockedUntil: number, <span class="c">-- os.clock() before which nobody may confirm</span>
-}
-<span class="c">-- One movement of one item or currency, for one player.</span>
-<span class="k">type</span> Step = { Player: Player, Kind: <span class="s">"Item"</span> | <span class="s">"Currency"</span>, Id: string, Amount: number, Add: boolean }
-<span class="k">type</span> Bucket = { Tokens: number, UpdatedAt: number }
-
-<span class="k">local</span> TradeService = {}
-
-<span class="k">local</span> tradeOf: { [Player]: Trade } = {}
-<span class="k">local</span> buckets: { [Player]: Bucket } = {}
-<span class="k">local</span> changed = Instance.new(<span class="s">"BindableEvent"</span>)
-
-<span class="c">-- Fires with (playerA, playerB, state) whenever a trade changes, so UI can refresh.</span>
-TradeService.Changed = changed.Event
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">newSide</span>(player: Player): Side
-	<span class="k">return</span> { Player = player, Offer = { Items = {}, Currencies = {} }, Ready = <span class="k">false</span>, Confirmed = <span class="k">false</span> }
-<span class="k">end</span>
-
-<span class="c">-- The player's own side of their trade, then the other side.</span>
-<span class="k">local</span> <span class="k">function</span> <span class="f">sides</span>(trade: Trade, player: Player): (Side, Side)
-	<span class="k">if</span> trade.A.Player == player <span class="k">then</span>
-		<span class="k">return</span> trade.A, trade.B
-	<span class="k">end</span>
-	<span class="k">return</span> trade.B, trade.A
-<span class="k">end</span>
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">notify</span>(trade: Trade)
-	changed:Fire(trade.A.Player, trade.B.Player, trade.State)
-<span class="k">end</span>
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">close</span>(trade: Trade, reason: string)
-	<span class="k">if</span> trade.State == <span class="s">"Closed"</span> <span class="k">then</span>
-		<span class="k">return</span>
-	<span class="k">end</span>
-	trade.State = <span class="s">"Closed"</span>
-	<span class="k">for</span> _, side <span class="k">in</span> { trade.A, trade.B } <span class="k">do</span>
-		<span class="k">if</span> tradeOf[side.Player] == trade <span class="k">then</span>
-			tradeOf[side.Player] = <span class="k">nil</span>
-		<span class="k">end</span>
-	<span class="k">end</span>
-	Log.Info(<span class="s">`trade {trade.Id} closed: {reason}`</span>)
-	notify(trade)
-<span class="k">end</span>
-
-<span class="c">-- Something changed, so both players have to look again before they can agree.</span>
-<span class="k">local</span> <span class="k">function</span> <span class="f">reset</span>(trade: Trade)
-	<span class="k">for</span> _, side <span class="k">in</span> { trade.A, trade.B } <span class="k">do</span>
-		side.Ready = <span class="k">false</span>
-		side.Confirmed = <span class="k">false</span>
-	<span class="k">end</span>
-	trade.LockedUntil = os.clock() + CONFIRM_DELAY
-	notify(trade)
-<span class="k">end</span>
-
-<span class="c">-- Whether the player's live data covers their whole offer right now.</span>
-<span class="k">local</span> <span class="k">function</span> <span class="f">covers</span>(player: Player, offer: Offer): boolean
-	<span class="k">local</span> data = DataService.GetData(player)
-	<span class="k">if</span> <span class="k">not</span> data <span class="k">then</span>
-		<span class="k">return</span> <span class="k">false</span>
-	<span class="k">end</span>
-	<span class="k">for</span> item, count <span class="k">in</span> offer.Items <span class="k">do</span>
-		<span class="k">if</span> (data.Inventory[item] <span class="k">or</span> <span class="n">0</span>) &lt; count <span class="k">then</span>
-			<span class="k">return</span> <span class="k">false</span>
-		<span class="k">end</span>
-	<span class="k">end</span>
-	<span class="k">for</span> currency, amount <span class="k">in</span> offer.Currencies <span class="k">do</span>
-		<span class="k">if</span> (data.Currencies[currency] <span class="k">or</span> <span class="n">0</span>) &lt; amount <span class="k">then</span>
-			<span class="k">return</span> <span class="k">false</span>
-		<span class="k">end</span>
-	<span class="k">end</span>
-	<span class="k">return</span> <span class="k">true</span>
-<span class="k">end</span>
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">entries</span>(offer: Offer): number
-	<span class="k">local</span> n = <span class="n">0</span>
-	<span class="k">for</span> _ <span class="k">in</span> offer.Items <span class="k">do</span>
-		n += <span class="n">1</span>
-	<span class="k">end</span>
-	<span class="k">for</span> _ <span class="k">in</span> offer.Currencies <span class="k">do</span>
-		n += <span class="n">1</span>
-	<span class="k">end</span>
-	<span class="k">return</span> n
-<span class="k">end</span>
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">copyOffer</span>(offer: Offer): Offer
-	<span class="k">return</span> { Items = table.clone(offer.Items), Currencies = table.clone(offer.Currencies) }
-<span class="k">end</span>
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">move</span>(player: Player, kind: <span class="s">"Item"</span> | <span class="s">"Currency"</span>, id: string, amount: number, add: boolean): Step
-	<span class="k">return</span> { Player = player, Kind = kind, Id = id, Amount = amount, Add = add }
-<span class="k">end</span>
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">apply</span>(step: Step): boolean
-	<span class="k">if</span> step.Kind == <span class="s">"Item"</span> <span class="k">then</span>
-		<span class="k">if</span> step.Add <span class="k">then</span>
-			<span class="k">return</span> DataService.AddItem(step.Player, step.Id, step.Amount)
-		<span class="k">end</span>
-		<span class="k">return</span> DataService.RemoveItem(step.Player, step.Id, step.Amount)
-	<span class="k">end</span>
-	<span class="k">if</span> step.Add <span class="k">then</span>
-		<span class="k">return</span> DataService.AddCurrency(step.Player, step.Id, step.Amount)
-	<span class="k">end</span>
-	<span class="k">return</span> DataService.SpendCurrency(step.Player, step.Id, step.Amount)
-<span class="k">end</span>
-
-<span class="c">-- The whole swap as a list of steps: take from both sides first, then give to both. A</span>
-<span class="c">-- removal is the step most likely to fail (they no longer own it), and failing before</span>
-<span class="c">-- anyone has been given anything keeps the undo short.</span>
-<span class="k">local</span> <span class="k">function</span> <span class="f">plan</span>(trade: Trade): { Step }
-	<span class="k">local</span> steps: { Step } = {}
-	<span class="k">local</span> <span class="k">function</span> <span class="f">moves</span>(offer: Offer, player: Player, add: boolean)
-		<span class="k">for</span> item, count <span class="k">in</span> offer.Items <span class="k">do</span>
-			table.insert(steps, move(player, <span class="s">"Item"</span>, item, count, add))
-		<span class="k">end</span>
-		<span class="k">for</span> currency, amount <span class="k">in</span> offer.Currencies <span class="k">do</span>
-			table.insert(steps, move(player, <span class="s">"Currency"</span>, currency, amount, add))
-		<span class="k">end</span>
-	<span class="k">end</span>
-	<span class="k">local</span> a, b = trade.A, trade.B
-	moves(a.Offer, a.Player, <span class="k">false</span>)
-	moves(b.Offer, b.Player, <span class="k">false</span>)
-	moves(a.Offer, b.Player, <span class="k">true</span>)
-	moves(b.Offer, a.Player, <span class="k">true</span>)
-	<span class="k">return</span> steps
-<span class="k">end</span>
-
-<span class="k">local</span> <span class="k">function</span> <span class="f">execute</span>(trade: Trade): Result
-	trade.State = <span class="s">"Executing"</span>
-	<span class="k">local</span> a, b = trade.A, trade.B
-	<span class="k">if</span> <span class="k">not</span> covers(a.Player, a.Offer) <span class="k">or</span> <span class="k">not</span> covers(b.Player, b.Offer) <span class="k">then</span>
-		close(trade, <span class="s">"an offer is no longer owned"</span>)
-		<span class="k">return</span> <span class="s">"NotOwned"</span>
-	<span class="k">end</span>
-
-	<span class="c">-- From here to the end of the loop nothing yields, so no save can see half a trade.</span>
-	<span class="k">local</span> steps = plan(trade)
-	<span class="k">for</span> i, step <span class="k">in</span> steps <span class="k">do</span>
-		<span class="k">if</span> <span class="k">not</span> apply(step) <span class="k">then</span>
-			<span class="c">-- Undo in reverse. Each undo puts back exactly what was just moved, so it can't</span>
-			<span class="c">-- hit a cap or a limit that the original step didn't.</span>
-			<span class="k">for</span> j = i - <span class="n">1</span>, <span class="n">1</span>, -<span class="n">1</span> <span class="k">do</span>
-				<span class="k">local</span> done = steps[j]
-				apply(move(done.Player, done.Kind, done.Id, done.Amount, <span class="k">not</span> done.Add))
-			<span class="k">end</span>
-			close(trade, <span class="s">`step {i} ({step.Kind} {step.Id}) failed; rolled back`</span>)
-			<span class="k">return</span> <span class="s">"Failed"</span>
-		<span class="k">end</span>
-	<span class="k">end</span>
-
-	close(trade, <span class="s">"completed"</span>)
-	<span class="c">-- In parallel: both writes finish in the time of one, which keeps the window where</span>
-	<span class="c">-- only one side is saved as short as it can be.</span>
-	task.spawn(DataService.SaveNow, a.Player)
-	task.spawn(DataService.SaveNow, b.Player)
-	<span class="k">return</span> <span class="s">"Ok"</span>
-<span class="k">end</span>
-
-<span class="c">-- Token bucket: each request spends a token, and tokens refill at a steady rate.</span>
-<span class="k">local</span> <span class="k">function</span> <span class="f">allow</span>(player: Player): boolean
-	<span class="k">local</span> now = os.clock()
-	<span class="k">local</span> bucket = buckets[player]
-	<span class="k">if</span> <span class="k">not</span> bucket <span class="k">then</span>
-		bucket = { Tokens = RATE_CAPACITY, UpdatedAt = now }
-		buckets[player] = bucket
-	<span class="k">end</span>
-	bucket.Tokens = math.min(RATE_CAPACITY, bucket.Tokens + (now - bucket.UpdatedAt) * RATE_REFILL)
-	bucket.UpdatedAt = now
-	<span class="k">if</span> bucket.Tokens &lt; <span class="n">1</span> <span class="k">then</span>
-		<span class="k">return</span> <span class="k">false</span>
-	<span class="k">end</span>
-	bucket.Tokens -= <span class="n">1</span>
-	<span class="k">return</span> <span class="k">true</span>
-<span class="k">end</span>
-
-<span class="k">function</span> <span class="f">TradeService</span>.<span class="f">Invite</span>(from: Player, to: Player): Result
-	<span class="k">if</span> from == to <span class="k">or</span> tradeOf[from] <span class="k">or</span> tradeOf[to] <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"Busy"</span>
-	<span class="k">end</span>
-	<span class="k">if</span> <span class="k">not</span> DataService.GetData(from) <span class="k">or</span> <span class="k">not</span> DataService.GetData(to) <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"NotLoaded"</span>
-	<span class="k">end</span>
-	<span class="k">local</span> trade: Trade = {
-		Id = HttpService:GenerateGUID(<span class="k">false</span>),
-		A = newSide(from),
-		B = newSide(to),
-		State = <span class="s">"Invited"</span>,
-		LockedUntil = <span class="n">0</span>,
-	}
-	tradeOf[from] = trade
-	tradeOf[to] = trade
-	<span class="c">-- An unanswered invite closes itself, so nobody is left stuck as busy.</span>
-	task.delay(INVITE_TIMEOUT, <span class="k">function</span>()
-		<span class="k">if</span> trade.State == <span class="s">"Invited"</span> <span class="k">then</span>
-			close(trade, <span class="s">"invite expired"</span>)
-		<span class="k">end</span>
-	<span class="k">end</span>)
-	notify(trade)
-	<span class="k">return</span> <span class="s">"Ok"</span>
-<span class="k">end</span>
-
-<span class="k">function</span> <span class="f">TradeService</span>.<span class="f">Accept</span>(player: Player): Result
-	<span class="k">local</span> trade = tradeOf[player]
-	<span class="k">if</span> <span class="k">not</span> trade <span class="k">or</span> trade.State ~= <span class="s">"Invited"</span> <span class="k">or</span> trade.B.Player ~= player <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"NotFound"</span>
-	<span class="k">end</span>
-	trade.State = <span class="s">"Open"</span>
-	reset(trade)
-	<span class="k">return</span> <span class="s">"Ok"</span>
-<span class="k">end</span>
-
-<span class="c">-- Declines an invite, or walks away from an open trade.</span>
-<span class="k">function</span> <span class="f">TradeService</span>.<span class="f">Cancel</span>(player: Player): Result
-	<span class="k">local</span> trade = tradeOf[player]
-	<span class="k">if</span> <span class="k">not</span> trade <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"NotFound"</span>
-	<span class="k">end</span>
-	close(trade, <span class="s">`cancelled by {player.Name}`</span>)
-	<span class="k">return</span> <span class="s">"Ok"</span>
-<span class="k">end</span>
-
-<span class="c">-- Sets how much of one item or currency the player puts in; 0 takes it back out. The</span>
-<span class="c">-- arguments are `unknown` because they come straight from a client.</span>
-<span class="k">function</span> <span class="f">TradeService</span>.<span class="f">SetOffer</span>(player: Player, kind: unknown, id: unknown, amount: unknown): Result
-	<span class="k">local</span> trade = tradeOf[player]
-	<span class="k">if</span> <span class="k">not</span> trade <span class="k">or</span> trade.State ~= <span class="s">"Open"</span> <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"NotFound"</span>
-	<span class="k">end</span>
-	<span class="k">if</span> typeof(id) ~= <span class="s">"string"</span> <span class="k">or</span> typeof(amount) ~= <span class="s">"number"</span> <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"BadRequest"</span>
-	<span class="k">end</span>
-	<span class="c">-- Whole and not negative. NaN and infinity fail too, because their remainder is NaN.</span>
-	<span class="k">if</span> amount &lt; <span class="n">0</span> <span class="k">or</span> amount % <span class="n">1</span> ~= <span class="n">0</span> <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"BadRequest"</span>
-	<span class="k">end</span>
-
-	<span class="k">local</span> side = sides(trade, player)
-	<span class="k">local</span> section: { [string]: number }
-	<span class="k">if</span> kind == <span class="s">"Item"</span> <span class="k">then</span>
-		section = side.Offer.Items
-	<span class="k">elseif</span> kind == <span class="s">"Currency"</span> <span class="k">and</span> Template.Data.Currencies[id] ~= <span class="k">nil</span> <span class="k">then</span>
-		section = side.Offer.Currencies
-	<span class="k">else</span>
-		<span class="k">return</span> <span class="s">"BadRequest"</span>
-	<span class="k">end</span>
-
-	<span class="k">local</span> previous = section[id]
-	<span class="k">if</span> amount == <span class="n">0</span> <span class="k">then</span>
-		section[id] = <span class="k">nil</span>
-	<span class="k">elseif</span> previous == <span class="k">nil</span> <span class="k">and</span> entries(side.Offer) &gt;= MAX_OFFER_ENTRIES <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"BadRequest"</span>
-	<span class="k">else</span>
-		section[id] = amount
-		<span class="k">if</span> <span class="k">not</span> covers(player, side.Offer) <span class="k">then</span>
-			section[id] = previous
-			<span class="k">return</span> <span class="s">"NotOwned"</span>
-		<span class="k">end</span>
-	<span class="k">end</span>
-	reset(trade)
-	<span class="k">return</span> <span class="s">"Ok"</span>
-<span class="k">end</span>
-
-<span class="k">function</span> <span class="f">TradeService</span>.<span class="f">SetReady</span>(player: Player, ready: unknown): Result
-	<span class="k">local</span> trade = tradeOf[player]
-	<span class="k">if</span> <span class="k">not</span> trade <span class="k">or</span> trade.State ~= <span class="s">"Open"</span> <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"NotFound"</span>
-	<span class="k">end</span>
-	<span class="k">if</span> typeof(ready) ~= <span class="s">"boolean"</span> <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"BadRequest"</span>
-	<span class="k">end</span>
-	<span class="k">local</span> side, other = sides(trade, player)
-	side.Ready = ready
-	<span class="c">-- Taking Ready back also withdraws both confirmations.</span>
-	<span class="k">if</span> <span class="k">not</span> ready <span class="k">then</span>
-		side.Confirmed = <span class="k">false</span>
-		other.Confirmed = <span class="k">false</span>
-	<span class="k">end</span>
-	notify(trade)
-	<span class="k">return</span> <span class="s">"Ok"</span>
-<span class="k">end</span>
-
-<span class="c">-- The trade executes on the second confirmation.</span>
-<span class="k">function</span> <span class="f">TradeService</span>.<span class="f">Confirm</span>(player: Player): Result
-	<span class="k">local</span> trade = tradeOf[player]
-	<span class="k">if</span> <span class="k">not</span> trade <span class="k">or</span> trade.State ~= <span class="s">"Open"</span> <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"NotFound"</span>
-	<span class="k">end</span>
-	<span class="k">local</span> side, other = sides(trade, player)
-	<span class="k">if</span> <span class="k">not</span> side.Ready <span class="k">or</span> <span class="k">not</span> other.Ready <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"NotReady"</span>
-	<span class="k">end</span>
-	<span class="k">if</span> os.clock() &lt; trade.LockedUntil <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"TooSoon"</span>
-	<span class="k">end</span>
-	side.Confirmed = <span class="k">true</span>
-	<span class="k">if</span> <span class="k">not</span> other.Confirmed <span class="k">then</span>
-		notify(trade)
-		<span class="k">return</span> <span class="s">"Ok"</span>
-	<span class="k">end</span>
-	<span class="k">return</span> execute(trade)
-<span class="k">end</span>
-
-<span class="c">-- What the player's client needs to draw the trade window, or nil if they aren't in one.</span>
-<span class="c">-- Offers are copied, so nothing the caller does to the result can change the trade.</span>
-<span class="k">function</span> <span class="f">TradeService</span>.<span class="f">View</span>(player: Player): View?
-	<span class="k">local</span> trade = tradeOf[player]
-	<span class="k">if</span> <span class="k">not</span> trade <span class="k">then</span>
-		<span class="k">return</span> <span class="k">nil</span>
-	<span class="k">end</span>
-	<span class="k">local</span> side, other = sides(trade, player)
-	<span class="k">return</span> {
-		State = trade.State,
-		Partner = other.Player,
-		Mine = copyOffer(side.Offer),
-		Theirs = copyOffer(other.Offer),
-		Ready = side.Ready,
-		PartnerReady = other.Ready,
-		Confirmed = side.Confirmed,
-		PartnerConfirmed = other.Confirmed,
-		LockedFor = math.max(<span class="n">0</span>, trade.LockedUntil - os.clock()),
-	}
-<span class="k">end</span>
-
-<span class="c">-- One entry point for every trade action a client can take. An error here would reach</span>
-<span class="c">-- the client as a failed InvokeServer, so it's answered with a result instead and the</span>
-<span class="c">-- details stay in the server log.</span>
-<span class="k">function</span> <span class="f">TradeService</span>.<span class="f">Request</span>(player: Player, action: unknown, a: unknown, b: unknown, c: unknown): Result
-	<span class="k">if</span> <span class="k">not</span> allow(player) <span class="k">then</span>
-		<span class="k">return</span> <span class="s">"RateLimited"</span>
-	<span class="k">end</span>
-	<span class="k">local</span> result: Result = <span class="s">"Error"</span>
-	<span class="k">local</span> ok = xpcall(<span class="k">function</span>()
-		<span class="k">if</span> action == <span class="s">"Invite"</span> <span class="k">then</span>
-			<span class="c">-- A client can send any Instance. Only a player in this server is a partner.</span>
-			<span class="k">if</span> typeof(a) == <span class="s">"Instance"</span> <span class="k">and</span> a:IsA(<span class="s">"Player"</span>) <span class="k">and</span> a.Parent == Players <span class="k">then</span>
-				result = TradeService.Invite(player, a)
-			<span class="k">else</span>
-				result = <span class="s">"BadRequest"</span>
-			<span class="k">end</span>
-		<span class="k">elseif</span> action == <span class="s">"Accept"</span> <span class="k">then</span>
-			result = TradeService.Accept(player)
-		<span class="k">elseif</span> action == <span class="s">"SetOffer"</span> <span class="k">then</span>
-			result = TradeService.SetOffer(player, a, b, c)
-		<span class="k">elseif</span> action == <span class="s">"SetReady"</span> <span class="k">then</span>
-			result = TradeService.SetReady(player, a)
-		<span class="k">elseif</span> action == <span class="s">"Confirm"</span> <span class="k">then</span>
-			result = TradeService.Confirm(player)
-		<span class="k">elseif</span> action == <span class="s">"Cancel"</span> <span class="k">then</span>
-			result = TradeService.Cancel(player)
-		<span class="k">else</span>
-			result = <span class="s">"BadRequest"</span>
-		<span class="k">end</span>
-	<span class="k">end</span>, <span class="k">function</span>(message: unknown)
-		Log.Warn(<span class="s">`trade request error for {player.Name}: {message}`</span>)
-	<span class="k">end</span>)
-	<span class="k">return</span> <span class="k">if</span> ok <span class="k">then</span> result <span class="k">else</span> <span class="s">"Error"</span>
-<span class="k">end</span>
-
-<span class="k">function</span> <span class="f">TradeService</span>.<span class="f">Start</span>()
-	Players.PlayerRemoving:Connect(<span class="k">function</span>(player: Player)
-		<span class="k">local</span> trade = tradeOf[player]
-		<span class="k">if</span> trade <span class="k">then</span>
-			close(trade, <span class="s">`{player.Name} left`</span>)
-		<span class="k">end</span>
-		buckets[player] = <span class="k">nil</span>
-	<span class="k">end</span>)
-<span class="k">end</span>
-
-<span class="k">return</span> TradeService</code></pre></div>
-        </details>
-      </article>
-
+  </article>
+
+  <article class="scene" id="walker" data-demo="walker">
+    <canvas aria-label="An eight-legged machine walking over shipping containers on the seabed. Click to send it somewhere."></canvas>
+    <div class="wrap about">
+      <h3>Eight legs, no animations</h3>
+      <div>
+        <p>Click the seabed to send it somewhere. Each foot picks its own landing spot and the joints are solved to reach it, so it climbs whatever you put in front of it. In your game, the ground is a raycast.</p>
+        <p class="src"><button type="button" data-src="systems/luau/walker/src/Walker.luau systems/luau/walker/tests/Walker.spec.luau">Read the source</button></p>
+      </div>
     </div>
+  </article>
+
+  <article class="scene" id="horde" data-demo="horde">
+    <canvas aria-label="Four hundred small figures following a light around walls"></canvas>
+    <div class="wrap about">
+      <h3>400 NPCs, one path</h3>
+      <div>
+        <p>Move the light and they follow it. Press and drag to build walls, or drag from a wall to knock it down. The map is flooded once from the goal and every NPC reads the same answer, so 400 of them cost about as much pathfinding as one.</p>
+        <p class="do"><button type="button" data-do="clear">Clear the walls</button></p>
+        <p class="src"><button type="button" data-src="systems/luau/horde/src/Horde.luau systems/luau/horde/tests/Horde.spec.luau">Read the source</button></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="wrap packet" id="packet" data-demo="packet">
+    <div>
+      <h3>A gunshot in 17 bytes</h3>
+      <p>Describe a remote's fields once and they're packed bit by bit into a buffer. The server unpacks it with the same description, which also refuses anything a cheater made up: wrong length, wrong type, or values out of range.</p>
+      <p class="do"><button type="button" data-do>Fire again</button><button type="button" data-do>Send 1,000 forged packets</button></p>
+      <p><output></output></p>
+      <p class="src"><button type="button" data-src="systems/luau/packet/src/Packet.luau systems/luau/packet/tests/Packet.spec.luau">Read the source</button></p>
+    </div>
+    <div class="slide"><table><thead><tr><th>Field</th><th>Bits on the wire</th><th>Server reads</th></tr></thead><tbody></tbody></table></div>
+  </article>
+
+  <div class="wrap studio">
+    <p class="lead">These three are bigger, and were tested in Roblox Studio. The logs are from those tests.</p>
+    <article id="combat">
+      <h3>Combat</h3>
+      <div>
+        <p>A four-hit combo and a ground slam. The server owns every hit: range, line of sight, cooldowns and spawn protection are all checked there. The client only adds the feel, with hit-stop, a camera kick and a punch of field of view. 21 modules, synced with Rojo.</p>
+        <pre>4-hit combo          200 → 192 → 184 → 174 → 160 health
+teleport 36 studs    [Combat] Rejected: M1 moved too fast
+50 attacks at once   0 accepted, 5 on cooldown, 45 rate limited
+field of view        70 → 74.48 → 70.00, no drift</pre>
+        <p class="src"><button type="button" data-src="systems/luau/combat/LagCompensation.luau">Read the lag compensation</button></p>
+      </div>
+    </article>
+    <article id="data">
+      <h3>Saving</h3>
+      <div>
+        <p>Player data that can't be open on two servers at once. Sessions are locked, a crashed server's lock is taken over, old saves are migrated step by step, and if Roblox's data stores go down the player is told and nothing is overwritten. 17 modules.</p>
+        <pre>old save loaded      migrated v1 → v3
+crashed server       stale lock taken over
+save open elsewhere  waited 14.6 s, kicked, nothing written
+data stores down     retried at 0.9, 1.9, 4.2 and 10.1 s,
+                     then kicked: "Nothing was lost"
+AddCurrency          NaN, 1.5, -50 and "Robux" all refused</pre>
+        <p class="src"><button type="button" data-src="systems/luau/data/Diff.luau">Read the change tracking</button></p>
+      </div>
+    </article>
+    <article id="economy">
+      <h3>Economy</h3>
+      <div>
+        <p>A shop, game passes and developer products, built on the saving system. A purchase is granted exactly once, even if Roblox sends the receipt twice in the same moment or the save fails halfway. 14 modules.</p>
+        <pre>same receipt twice   PurchaseGranted, PurchaseGranted. Gems +100 once
+both at once         PurchaseGranted, NotProcessedYet
+saves failing        NotProcessedYet twice, then granted once
+faked VIP purchase   not granted
+Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
+        <p class="src"><button type="button" data-src="systems/luau/economy/TradeService.luau">Read the trading service</button></p>
+      </div>
+    </article>
+    <article id="exploits">
+      <h3>What a cheater tried</h3>
+      <div>
+        <p>I went through 40 ways to attack those three systems. Three of them worked, so I fixed them and tested again. These are the interesting ones.</p>
+        <dl>
+          <dt>Teleport next to someone and hit them</dt><dd><b>Fixed.</b> Attacks are refused for 1.5 s after moving too fast.</dd>
+          <dt>Flood a remote that only the server should send</dt><dd><b>Fixed.</b> 800 junk messages, no errors in the log.</dd>
+          <dt>Fake a “game pass bought” event</dt><dd><b>Fixed.</b> Ownership is confirmed with Roblox first.</dd>
+          <dt>Send 50 attacks in one frame</dt><dd>Blocked by a rate limit per player.</dd>
+          <dt>Set Coins to NaN through the settings remote</dt><dd>Blocked. Only known settings with valid values are saved.</dd>
+          <dt>Load a save another live server is holding</dt><dd>Blocked by the session lock.</dd>
+          <dt>Send your own price, damage or target</dt><dd>Blocked. The server never reads them from the client.</dd>
+        </dl>
+      </div>
+    </article>
   </div>
 </section>
 
-<section id="tested" class="band">
-  <div class="wrap">
-    <div class="sechead">
-      <h2>Reviewed as an exploiter</h2>
-      <p>Every way a client can reach the server, attacked in Studio. A selection from the 40 attacks in the READMEs.</p>
+<section class="languages" id="languages">
+  <div class="wrap head">
+    <h2>Other languages</h2>
+    <p class="lead">Things a game needs that Luau can't do, or that I wanted to see working.</p>
+  </div>
+
+  <article class="scene" id="storm" data-demo="storm">
+    <canvas aria-label="A storm at sea around a lit oil rig"></canvas>
+    <div class="wrap about">
+      <h3><span>GLSL and HLSL</span> The North Sea in one shader</h3>
+      <div>
+        <p>No models and no textures, only maths for each pixel: waves, foam, rain, fog, lightning, and the rig's lamps running down the water. Move your pointer to look around. A script turns the same file into HLSL.</p>
+        <p class="do"><label>Weather <input type="range" min="0" max="1" step="0.01" value="0.75"></label></p>
+        <p class="src"><button type="button" data-src="systems/glsl-hlsl/storm/storm.frag systems/glsl-hlsl/storm/storm.hlsl systems/glsl-hlsl/storm/convert.mjs">Read the source</button></p>
+      </div>
     </div>
-    <div class="tablewrap">
+  </article>
+
+  <article class="bodies" id="softbody" data-demo="softbody">
+    <div class="wrap about">
+      <h3><span>C++</span> Soft bodies in 6 KB</h3>
+      <div>
+        <p>Grab one and throw it, or click empty space to add more. Each blob keeps its volume while it squashes. It's C++ compiled to WebAssembly with no libraries, not even the standard one.</p>
+        <p class="do"><button type="button" data-do>Flip gravity</button><button type="button" data-do>Start over</button></p>
+        <p class="src"><button type="button" data-src="systems/cpp/softbody/softbody.cpp">Read the source</button></p>
+      </div>
+    </div>
+    <canvas aria-label="Coloured soft blobs that squash and pile up. Drag them around."></canvas>
+  </article>
+
+  <article class="wrap row" id="rollback" data-demo="rollback">
+    <div class="text">
+      <h3><span>Rust</span> Two players, one bad connection</h3>
+      <p>Left is one player's screen, right is the other's. Messages take 70 to 120 ms each way and one in eight never arrives, but nobody waits. Each side guesses, and when a guess was wrong it rewinds and replays the last few frames before you can see it.</p>
+      <p>Dashed rings show where the other screen has the ball. The red bars are rewinds: the taller the bar, the more frames replayed.</p>
+      <p class="src"><button type="button" data-src="systems/rust/rollback/src/session.rs systems/rust/rollback/src/game.rs systems/rust/rollback/src/fixed.rs systems/rust/rollback/src/net.rs systems/rust/rollback/tests/sync.rs">Read the source</button></p>
+    </div>
+    <div class="screens"><canvas aria-label="The match as player one sees it"></canvas><canvas aria-label="The match as player two sees it"></canvas></div>
+  </article>
+
+  <article class="wrap" id="compiler" data-demo="playground">
+    <div class="split">
+      <h3><span>TypeScript</span> The compiler behind this page</h3>
+      <div>
+        <p>It turns Luau into JavaScript: types, string interpolation, metatables, coroutines, vectors and buffers. Every Roblox demo above runs through it. Edit the code and it runs as you type.</p>
+        <p class="src"><button type="button" data-src="systems/typescript/luau-js/src/compiler.ts systems/typescript/luau-js/src/parser.ts systems/typescript/luau-js/src/runtime.ts systems/typescript/luau-js/tests/test.mjs">Read the source</button></p>
+      </div>
+    </div>
+    <p class="do"><label>Example <select></select></label><button type="button" data-do>Show the JavaScript</button></p>
+    <div class="play"><div class="edit"><pre class="glass" aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Luau code"></textarea></div><output class="log"></output></div>
+  </article>
+
+  <article class="scene" id="lantern">
+    <img src="assets/img/lantern-rig.jpg" width="1600" height="669" loading="lazy" alt="A blocky oil rig at night, lit by its own lamps, reflected in a calm sea">
+    <div class="wrap about">
+      <h3><span>Java</span> A path tracer for blocks</h3>
+      <div>
+        <p>This picture took 35 seconds on 14 threads. Light really bounces: 420 paths for every pixel, through fog, off wet steel and the sea, lit by 291 lamps. No libraries, one file.</p>
+        <p class="src"><button type="button" data-src="systems/java/lantern/Lantern.java">Read the source</button></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="wrap row flip" id="erosion">
+    <div class="text">
+      <h3><span>Python</span> Mountains cut by rain</h3>
+      <p>Drag across the picture. One side is plain noise. The other is the same land after 110,000 raindrops rolled down it, cutting valleys and leaving sediment behind.</p>
+      <p>It exports a height map and a colour map for Studio's terrain importer.</p>
+      <p class="src"><button type="button" data-src="systems/python/erosion/erosion.py systems/python/erosion/test_erosion.py">Read the source</button></p>
+    </div>
+    <div class="wipe" role="img" aria-label="Mountains before and after erosion"><i></i><i></i><input type="range" min="0" max="100" value="50" aria-label="Before and after"></div>
+  </article>
+
+  <article class="scene" id="dungeon" data-demo="dungeon">
+    <canvas aria-label="A dungeon map being explored, room by room"></canvas>
+    <div class="wrap about">
+      <h3><span>Lua</span> Dungeons you can always finish</h3>
+      <div>
+        <p>Doors are locked, and each key is hidden somewhere you can already reach. After building a dungeon, the generator plays it through, which is what you're watching. Any map that can't be finished, or that lets you skip a key, is thrown away.</p>
+        <p class="do"><button type="button" data-do>New dungeon</button><output></output></p>
+        <p class="src"><button type="button" data-src="systems/lua/dungeon/dungeon.lua systems/lua/dungeon/test.lua">Read the source</button></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="wrap row" id="guard">
+    <div class="text">
+      <h3><span>C#</span> A guard who makes his own plans</h3>
+      <p>Nobody scripted these steps. He knows what each action needs and what it changes, and searches for the cheapest way to get what he wants. Take away his keycard and his plan changes.</p>
+      <p>Drops into Unity or Godot. A decision takes about 15 microseconds.</p>
+      <p class="src"><button type="button" data-src="systems/csharp/goap/Goap.cs systems/csharp/goap/Program.cs">Read the source</button></p>
+    </div>
+    <ol class="shift">
+      <li><b>22:00</b> Quiet night.<em>Patrol</em></li>
+      <li><b>23:14</b> Someone is on the lower deck. The alarm goes.<em>Fetch ammo, search deck, pick up keycard, open armoury, take rifle, load rifle, shoot intruder</em></li>
+      <li><b>01:40</b> Another one. This one took the keycard, and there's no time to walk for ammo.<em>Search deck, tackle intruder, use medkit</em></li>
+      <li><b>03:05</b> A wave takes out the generator, and he slips.<em>Restart generator, use medkit, silence alarm</em></li>
+    </ol>
+  </article>
+
+  <article class="wrap row flip" id="skills">
+    <div class="text">
+      <h3><span>HTML and CSS</span> A skill tree with no JavaScript</h3>
+      <p>Spend eight points. CSS alone unlocks skills in order, counts what you've spent, and won't let you refund something another skill depends on.</p>
+      <p class="src"><button type="button" data-src="systems/html-css/skill-tree/index.html">Read the source</button></p>
+    </div>
+    <iframe src="systems/html-css/skill-tree/index.html" loading="lazy" title="Skill tree"></iframe>
+  </article>
+
+  <article class="wrap" id="retention" data-demo="retention">
+    <div class="split">
+      <h3><span>SQL, still learning</span> Who came back, and who cheated</h3>
+      <div>
+        <p>Twelve weeks of made-up players. This query shows how many of each week's new players were still around later. An update lands for players joining from week 7, and you can see it work.</p>
+        <p>A second query finds duplicated items, because an honest trade always adds up to zero. It then follows the fake coins to whoever they were passed on to.</p>
+        <p class="src"><button type="button" data-src="systems/sql/telemetry/retention.sql systems/sql/telemetry/dupes.sql systems/sql/telemetry/economy.sql systems/sql/telemetry/schema.sql systems/sql/telemetry/run.mjs">Read the queries</button></p>
+      </div>
+    </div>
+    <div class="slide"><table class="heat"><caption>Players still playing, by the week they joined (simulated data)</caption><thead></thead><tbody></tbody></table></div>
+  </article>
+
+  <div class="wrap rest">
+    <article id="matchmaker">
+      <h3><span>Go</span> One queue for every server</h3>
+      <p>A Roblox server only sees its own players. This runs outside, and servers call it over HTTP, so everyone who presses Play lands in the same queue. It starts picky and accepts wider skill gaps the longer someone waits. Parties stay together.</p>
+      <p>In a simulated 20 minutes of players arriving, half the parties waited 11 seconds or less, and the typical match had teams within 12 rating points of each other.</p>
+      <p class="src"><button type="button" data-src="systems/go/matchmaker/matchmaker.go systems/go/matchmaker/server.go systems/go/matchmaker/matchmaker_test.go systems/go/matchmaker/cmd/matchmaker/main.go">Read the source</button></p>
+    </article>
+    <article id="stage">
+      <h3><span>JavaScript</span> The renderer you've been looking at</h3>
+      <p>The coaster and the walker are drawn by this: shadows, lamps, fog and a moving sea on plain WebGL, with no three.js. Everything solid in those scenes is the same box, drawn thousands of times.</p>
+      <p class="src"><button type="button" data-src="systems/javascript/stage/stage.js assets/js/demos/coaster.js assets/js/demos/walker.js">Read the source</button></p>
+    </article>
+    <article id="verify">
+      <h3><span>Bash</span> One command tests all of it</h3>
+      <p>Every system here has tests. This finds the ones your machine can run and runs them side by side. GitHub runs all of them on every push, and the output here is from there.</p>
+      <pre>$ bash systems/verify.sh
+luau        ok       17.3 s
+lua         ok        9.0 s
+typescript  ok        1.0 s
+rust        ok        5.7 s
+cpp         ok        7.1 s
+java        ok        6.4 s
+csharp      ok       16.2 s
+python      ok        2.4 s
+sql         ok        1.4 s
+go          ok       30.7 s
+glsl        ok        0.0 s</pre>
+      <p class="src"><button type="button" data-src="systems/verify.sh .github/workflows/systems.yml">Read the source</button></p>
+    </article>
+  </div>
+</section>
+
+<section class="rates" id="rates">
+  <div class="wrap">
+    <h2>Rates</h2>
+    <div class="split">
       <table>
-        <thead><tr><th>Attack</th><th>System</th><th>Result</th></tr></thead>
         <tbody>
-          <tr><td>Teleport next to a target, swing, teleport back</td><td class="sys-cell">Combat</td><td><span class="pill patched">PATCHED</span>Attacks refused for 1.5s after an impossible move. No false positives after knockback or respawn.</td></tr>
-          <tr><td>Flood a server-to-client remote from the client</td><td class="sys-cell">Combat · Data</td><td><span class="pill patched">PATCHED</span>Drained by an empty handler. 800 junk messages, zero log errors.</td></tr>
-          <tr><td>Fake a game pass purchase event</td><td class="sys-cell">Economy</td><td><span class="pill patched">PATCHED</span>Ownership confirmed with Roblox before the benefit applies.</td></tr>
-          <tr><td>Fire 50 attack requests in a single frame</td><td class="sys-cell">Combat</td><td><span class="pill blocked">BLOCKED</span>Token bucket in front of everything. None accepted.</td></tr>
-          <tr><td>Send the same developer product receipt twice at once</td><td class="sys-cell">Economy</td><td><span class="pill blocked">BLOCKED</span>In-flight guard plus receipts in the save. Granted once.</td></tr>
-          <tr><td>Set a setting to NaN, or change Coins through the settings remote</td><td class="sys-cell">Data</td><td><span class="pill blocked">BLOCKED</span>Each setting has a type and range rule. Anything else is refused.</td></tr>
-          <tr><td>Load a save that another live server holds</td><td class="sys-cell">Data</td><td><span class="pill blocked">BLOCKED</span>Waits through 6 lock checks, then asks the player to rejoin.</td></tr>
-          <tr><td>Send a price, damage number or target with a request</td><td class="sys-cell">All three</td><td><span class="pill blocked">BLOCKED</span>Only a move name or item id is ever read. The server works out the rest.</td></tr>
+          <tr><th>Small task</th><td>€15 to 30</td></tr>
+          <tr><th>Small system</th><td>€30 to 70</td></tr>
+          <tr><th>Medium system</th><td>€70 to 180</td></tr>
+          <tr><th>Large system</th><td>€180 to 400</td></tr>
+          <tr><th>Full game</th><td>Ask for a quote</td></tr>
         </tbody>
       </table>
-    </div>
-    <p class="tablenote">The review turned up 3 real gaps. All 3 were patched, then attacked again in Studio.</p>
-  </div>
-</section>
-
-<section id="rates" class="band">
-  <div class="wrap">
-    <div class="sechead">
-      <h2>Commission rates</h2>
-      <p>Priced by scope. 50% upfront, 50% before delivery. Robux or bank transfer.</p>
-    </div>
-    <div class="rates">
-      <div class="rate"><div class="tier">Small task</div><div class="price">€15–30</div><div class="ex">A fix, a tweak, one small script</div></div>
-      <div class="rate feature"><div class="tier">Small system</div><div class="price">€30–70</div><div class="ex">Leaderstats, a shop, a UI script</div></div>
-      <div class="rate"><div class="tier">Medium system</div><div class="price">€70–180</div><div class="ex">Combat, inventory, data saving</div></div>
-      <div class="rate"><div class="tier">Large system</div><div class="price">€180–400</div><div class="ex">Interconnected multi-system work</div></div>
-      <div class="rate"><div class="tier">Full game</div><div class="price">Quote</div><div class="ex">Scoped and milestoned</div></div>
-    </div>
-
-    <div class="steps">
-      <div class="step"><div class="n">01</div><h3>Scope</h3><p>You send the spec: what the system does and the deadline. I confirm what's included before anything starts.</p></div>
-      <div class="step"><div class="n">02</div><h3>Build</h3><p>I write the Luau to spec: typed, modular, server-authoritative, commented. You get progress as it lands.</p></div>
-      <div class="step"><div class="n">03</div><h3>Test</h3><p>Tested in Studio before handover, with the edge cases checked, not just the happy path.</p></div>
-      <div class="step"><div class="n">04</div><h3>Handover</h3><p>A Rojo project or place file, a README, and clear code you can actually maintain. Small post-delivery fixes included.</p></div>
-    </div>
-
-    <div class="closing">
-      <h3>Want a system like these?</h3>
-      <p>Reply to the message this page came with. Say what the system should do, your budget and your deadline.</p>
+      <div>
+        <p>We agree what it should do and what it costs before I start. Half is paid up front and half before delivery, in Robux or by bank transfer.</p>
+        <p>I test it in Studio, then you get a Rojo project or a place file with a README. Small fixes after delivery are included.</p>
+        <p>To start, reply to the message this page came with. Say what the system should do, your budget and your deadline.</p>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
-<footer>
-  <div class="wrap">
-    <span>Littleball91 · Roblox Luau systems</span>
-    <span>Test results from real Studio runs. Renders straight out of Blender.</span>
-  </div>
-</footer>
+<footer><div class="wrap"><p>Littleball91</p><p>All the code is on <a href="https://github.com/fornorharry/fornorharry.github.io">GitHub</a>.</p></div></footer>
 
-<script>
-  // Render / Wireframe switch on each Blender piece.
-  document.querySelectorAll(".render .views button[data-show]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var figure = btn.closest(".render");
-      figure.setAttribute("data-view", btn.getAttribute("data-show"));
-      figure.querySelectorAll(".views button[data-show]").forEach(function (other) {
-        other.setAttribute("aria-pressed", other === btn ? "true" : "false");
-      });
-    });
-  });
-
-  // Full-size viewer for every render, wireframe and close-up.
-  (function () {
-    var viewer = document.getElementById("viewer");
-    var img = viewer.querySelector("img"), cap = viewer.querySelector(".viewer-cap");
-    function open(source) {
-      img.src = source.currentSrc || source.src;
-      img.alt = source.alt;
-      cap.textContent = source.alt;
-      if (viewer.showModal) viewer.showModal(); else viewer.setAttribute("open", "");
-    }
-    function shown(figure) {
-      return figure.querySelector(figure.getAttribute("data-view") === "wire" ? ".v-wire" : ".v-render");
-    }
-    document.querySelectorAll(".render").forEach(function (figure) {
-      figure.querySelectorAll(".shot img").forEach(function (shot) {
-        shot.addEventListener("click", function () { open(shot); });
-      });
-      var expand = figure.querySelector(".expand");
-      if (expand) expand.addEventListener("click", function () { open(shown(figure)); });
-    });
-    document.querySelectorAll(".detail").forEach(function (btn) {
-      btn.addEventListener("click", function () { open(btn.querySelector("img")); });
-    });
-    viewer.querySelector(".viewer-close").addEventListener("click", function () { viewer.close(); });
-    // A click on the dark area around the image closes it too.
-    viewer.addEventListener("click", function (e) { if (e.target === viewer) viewer.close(); });
-  })();
-
-  // Theme toggle. Remembers the choice per viewer, and works without storage too.
-  (function () {
-    var root = document.documentElement, key = "luau_theme", btn = document.getElementById("tgl");
-    try { var saved = localStorage.getItem(key); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
-    btn.addEventListener("click", function () {
-      var dark = getComputedStyle(root).getPropertyValue("color-scheme").indexOf("dark") > -1;
-      var next = dark ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem(key, next); } catch (e) {}
-    });
-  })();
-</script>
-
+<dialog id="source" aria-label="Source code">
+  <div class="bar"><div class="tabs"></div><a class="hub" target="_blank" rel="noopener">Open on GitHub</a><button type="button" class="close">Close</button></div>
+  <div class="scroll"><pre class="gutter" aria-hidden="true"></pre><pre class="code"></pre></div>
+</dialog>
 </body>
 </html>
