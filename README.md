@@ -1,6 +1,6 @@
 # Littleball91
 
-Hey, I make Roblox game systems and Blender films. All my code is in here and you can use it in your own games.
+Hey, I make Roblox game systems and Blender films. Most of my code is in here and you can use it in your own games.
 
 You can try most of it on my site: **https://fornorharry.github.io/**
 
@@ -12,7 +12,7 @@ You can try most of it on my site: **https://fornorharry.github.io/**
 - [Walker](systems/luau/walker): a spider thing with 8 legs and zero animations, it works out where to step on its own
 - [Horde](systems/luau/horde): 400 NPCs chasing one spot without lagging, because they all share one path
 - [Packet](systems/luau/packet): makes remotes tiny and throws away the broken data exploiters send
-- [Lag compensation](systems/luau/combat), [data change tracking](systems/luau/data) and [trading](systems/luau/economy): parts from my bigger combat, saving and economy systems
+- [Lag compensation](systems/luau/combat), [data change tracking](systems/luau/data) and [trading](systems/luau/economy): one file each from my bigger combat, saving and economy systems
 
 The first four only do the maths. They don't make any parts, so you hook them up to your own. I've tested the code but I haven't put these four in a Studio place yet.
 
@@ -47,7 +47,7 @@ end)
 - Lua: [dungeons with locks and keys](systems/lua/dungeon) you can always finish
 - HTML and CSS: [a skill tree](systems/html-css/skill-tree) with no JavaScript
 - SQL: [finding dupers and seeing who comes back](systems/sql/telemetry), I'm still learning this one
-- Bash: [one script that tests everything](systems/verify.sh)
+- Bash: [one script that runs all the tests](systems/verify.sh)
 
 ## Running the tests
 

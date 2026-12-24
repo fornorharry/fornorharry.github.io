@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Littleball91: Roblox systems and Blender films</title>
-<meta name="description" content="Open source game systems by Littleball91: Roblox combat, saving, shops, coasters, pathfinding and more, running live in the page. Plus three films made in Blender.">
+<meta name="description" content="I make Roblox systems and Blender films. Most of the code is open source and you can try it right on the page.">
 <meta property="og:title" content="Littleball91: Roblox systems and Blender films">
-<meta property="og:description" content="Open source game systems you can play with in the page, and three films made in Blender.">
+<meta property="og:description" content="Roblox systems you can try right on the page, and three films I made in Blender.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fornorharry.github.io/">
 <meta property="og:image" content="https://fornorharry.github.io/films/perihelion.jpg">
@@ -33,8 +33,8 @@
 </div>
 
 <section class="intro">
-  <h1>Systems for Roblox. Films in&nbsp;Blender.</h1>
-  <p class="lead">I'm Littleball91. I write combat, saving, shops and networking for Roblox games, and tools for them in a lot of other languages. Everything here is open source, and most of it is running in this page.</p>
+  <h1>I make Roblox systems and Blender&nbsp;films.</h1>
+  <p class="lead">Hey, I'm Littleball91. I make combat, saving, shops and other systems for Roblox games, and I mess around in a lot of other languages too. Most of the code is open source and you can try a lot of it right here.</p>
   <p class="billing" aria-label="What's on this page">
     <a href="#coaster"><small>Luau</small> Coaster</a> <a href="#walker">Walker</a> <a href="#horde">Horde</a> <a href="#packet">Packets</a> <a href="#combat">Combat</a> <a href="#data">Saving</a> <a href="#economy">Economy</a>
     <a href="#storm"><small>GLSL and HLSL</small> North Sea Storm</a> <a href="#softbody"><small>C++</small> Soft Bodies</a> <a href="#rollback"><small>Rust</small> Rollback Netcode</a> <a href="#compiler"><small>TypeScript</small> Luau Compiler</a> <a href="#lantern"><small>Java</small> Path Tracer</a> <a href="#erosion"><small>Python</small> Erosion</a> <a href="#dungeon"><small>Lua</small> Dungeons</a> <a href="#guard"><small>C#</small> Night Guard</a> <a href="#skills"><small>HTML and CSS</small> Skill Tree</a> <a href="#retention"><small>SQL</small> Retention</a> <a href="#matchmaker"><small>Go</small> Matchmaker</a> <a href="#stage"><small>JavaScript</small> Renderer</a> <a href="#verify"><small>Bash</small> Test Runner</a>
@@ -45,17 +45,17 @@
   <h2>Films</h2>
   <article class="film first">
     <video controls preload="none" playsinline poster="films/end-of-a-world.jpg" src="films/end-of-a-world.mp4" aria-label="The End of a World, full film"></video>
-    <div><h3>The End of a World</h3><p>2 min 50 s. A cinematic inspired by Avengers: Doomsday, made in Blender.</p>
-    <p class="fine">An unofficial fan production, not affiliated with or endorsed by Marvel Studios. Music: “The End of the World” by Sienna Spiro. Earth imagery: NASA.</p></div>
+    <div><h3>The End of a World</h3><p>My cinematic inspired by Avengers: Doomsday. It's 2 min 50 s and I made it in Blender.</p>
+    <p class="fine">This is a fan film. It's not affiliated with or endorsed by Marvel Studios. Music: “The End of the World” by Sienna Spiro. Earth imagery: NASA.</p></div>
   </article>
   <div class="pair">
     <article class="film">
       <video controls preload="none" playsinline poster="films/perihelion.jpg" src="films/perihelion.mp4" aria-label="Perihelion, teaser"></video>
-      <div><h3>Perihelion</h3><p>35 s teaser. The ship Meridian, far too close to the sun.</p></div>
+      <div><h3>Perihelion</h3><p>A 35 s teaser. The ship's called Meridian and it's way too close to the sun.</p></div>
     </article>
     <article class="film">
       <video controls preload="none" playsinline poster="films/north-sea.jpg" src="films/north-sea.mp4" aria-label="North Sea, full film"></video>
-      <div><h3>North Sea</h3><p>1 min. An oil rig, a storm, and something under the water.</p></div>
+      <div><h3>North Sea</h3><p>1 minute on an oil rig in a storm, and a look at what's under it.</p></div>
     </article>
   </div>
 </section>
@@ -63,7 +63,7 @@
 <section class="roblox" id="roblox">
   <div class="wrap head">
     <h2>For Roblox</h2>
-    <p class="lead">The first four run live below. The page compiles the same <code>.luau</code> files you'd put in your game and runs them in your browser.</p>
+    <p class="lead">The first four are running live down here. They're the same <code>.luau</code> files you'd put in your game, just running in your browser.</p>
   </div>
 
   <article class="scene" id="coaster" data-demo="coaster">
@@ -71,7 +71,7 @@
     <div class="wrap about">
       <h3>A coaster you can bend</h3>
       <div>
-        <p>Drag any white point. The track, its banking and the ride rebuild as you move it. Three trains share the circuit using block signals, like real parks, so they can't hit each other even when you stop them halfway up a loop.</p>
+        <p>Drag any white point and the track rebuilds while you move it, banking and all. There are 3 trains on it and they can't hit each other, even if you stop them halfway up a loop. It uses block signals like real coasters do.</p>
         <p class="do"><button type="button" data-do>Ride the front car</button><button type="button" data-do>Emergency stop</button><button type="button" data-do>Reset the track</button><output></output></p>
         <p class="src"><button type="button" data-src="systems/luau/coaster/src/Coaster.luau systems/luau/coaster/src/Track.luau systems/luau/coaster/src/Layouts.luau systems/luau/coaster/tests/Coaster.spec.luau">Read the source</button></p>
       </div>
@@ -83,7 +83,7 @@
     <div class="wrap about">
       <h3>Eight legs, no animations</h3>
       <div>
-        <p>Click the seabed to send it somewhere. Each foot picks its own landing spot and the joints are solved to reach it, so it climbs whatever you put in front of it. In your game, the ground is a raycast.</p>
+        <p>Click the seabed to send it somewhere. Every foot picks its own spot to land and the leg bends to reach it, so it climbs over whatever's in the way. In your game you'd use a raycast for the ground.</p>
         <p class="src"><button type="button" data-src="systems/luau/walker/src/Walker.luau systems/luau/walker/tests/Walker.spec.luau">Read the source</button></p>
       </div>
     </div>
@@ -94,7 +94,7 @@
     <div class="wrap about">
       <h3>400 NPCs, one path</h3>
       <div>
-        <p>Move the light and they follow it. Press and drag to build walls, or drag from a wall to knock it down. The map is flooded once from the goal and every NPC reads the same answer, so 400 of them cost about as much pathfinding as one.</p>
+        <p>Move the light and they'll follow it. Press and drag to build walls, or drag from a wall to knock it down. I work out the way from the goal once and every NPC uses that same answer, so 400 of them cost about as much pathfinding as one.</p>
         <p class="do"><button type="button" data-do="clear">Clear the walls</button></p>
         <p class="src"><button type="button" data-src="systems/luau/horde/src/Horde.luau systems/luau/horde/tests/Horde.spec.luau">Read the source</button></p>
       </div>
@@ -104,7 +104,7 @@
   <article class="wrap packet" id="packet" data-demo="packet">
     <div>
       <h3>A gunshot in 17 bytes</h3>
-      <p>Describe a remote's fields once and they're packed bit by bit into a buffer. The server unpacks it with the same description, which also refuses anything a cheater made up: wrong length, wrong type, or values out of range.</p>
+      <p>You list what a remote sends once, and it squeezes it into as few bits as it can. The server reads it with the same list, so if an exploiter sends the wrong length, the wrong type or a number that's out of range, it gets refused.</p>
       <p class="do"><button type="button" data-do>Fire again</button><button type="button" data-do>Send 1,000 forged packets</button></p>
       <p><output></output></p>
       <p class="src"><button type="button" data-src="systems/luau/packet/src/Packet.luau systems/luau/packet/tests/Packet.spec.luau">Read the source</button></p>
@@ -113,11 +113,11 @@
   </article>
 
   <div class="wrap studio">
-    <p class="lead">These three are bigger, and were tested in Roblox Studio. The logs are from those tests.</p>
+    <p class="lead">These three are bigger and I've tested them in Roblox Studio. The logs are from those tests. I've put one file from each up for anyone to use.</p>
     <article id="combat">
       <h3>Combat</h3>
       <div>
-        <p>A four-hit combo and a ground slam. The server owns every hit: range, line of sight, cooldowns and spawn protection are all checked there. The client only adds the feel, with hit-stop, a camera kick and a punch of field of view. 21 modules, synced with Rojo.</p>
+        <p>A 4-hit combo and a ground slam. The server decides every hit, so it checks range, line of sight, cooldowns and spawn protection. The client just does the fun part: hit-stop, a camera kick and an FOV punch. It's 21 modules and I use Rojo to sync it.</p>
         <pre>4-hit combo          200 → 192 → 184 → 174 → 160 health
 teleport 36 studs    [Combat] Rejected: M1 moved too fast
 50 attacks at once   0 accepted, 5 on cooldown, 45 rate limited
@@ -128,7 +128,7 @@ field of view        70 → 74.48 → 70.00, no drift</pre>
     <article id="data">
       <h3>Saving</h3>
       <div>
-        <p>Player data that can't be open on two servers at once. Sessions are locked, a crashed server's lock is taken over, old saves are migrated step by step, and if Roblox's data stores go down the player is told and nothing is overwritten. 17 modules.</p>
+        <p>Your data can't be open on two servers at once. If a server crashes, the next one takes over its lock. Old saves get updated step by step, and if Roblox's data stores go down the player gets told and nothing gets overwritten. It's 17 modules.</p>
         <pre>old save loaded      migrated v1 → v3
 crashed server       stale lock taken over
 save open elsewhere  waited 14.6 s, kicked, nothing written
@@ -141,7 +141,7 @@ AddCurrency          NaN, 1.5, -50 and "Robux" all refused</pre>
     <article id="economy">
       <h3>Economy</h3>
       <div>
-        <p>A shop, game passes and developer products, built on the saving system. A purchase is granted exactly once, even if Roblox sends the receipt twice in the same moment or the save fails halfway. 14 modules.</p>
+        <p>A shop, game passes and dev products, all built on my saving system. You only ever get a purchase once, even if Roblox sends the receipt twice at the same moment or the save fails halfway. It's 14 modules.</p>
         <pre>same receipt twice   PurchaseGranted, PurchaseGranted. Gems +100 once
 both at once         PurchaseGranted, NotProcessedYet
 saves failing        NotProcessedYet twice, then granted once
@@ -151,9 +151,9 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
       </div>
     </article>
     <article id="exploits">
-      <h3>What a cheater tried</h3>
+      <h3>Trying to exploit it</h3>
       <div>
-        <p>I went through 40 ways to attack those three systems. Three of them worked, so I fixed them and tested again. These are the interesting ones.</p>
+        <p>I went through 40 ways to exploit those three systems. 3 of them worked, so I fixed those and tested again. These are the best ones.</p>
         <dl>
           <dt>Teleport next to someone and hit them</dt><dd><b>Fixed.</b> Attacks are refused for 1.5 s after moving too fast.</dd>
           <dt>Flood a remote that only the server should send</dt><dd><b>Fixed.</b> 800 junk messages, no errors in the log.</dd>
@@ -171,7 +171,7 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
 <section class="languages" id="languages">
   <div class="wrap head">
     <h2>Other languages</h2>
-    <p class="lead">Things a game needs that Luau can't do, or that I wanted to see working.</p>
+    <p class="lead">Some of this is stuff Luau can't do, and some of it I just wanted to make.</p>
   </div>
 
   <article class="scene" id="storm" data-demo="storm">
@@ -179,7 +179,7 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
     <div class="wrap about">
       <h3><span>GLSL and HLSL</span> The North Sea in one shader</h3>
       <div>
-        <p>No models and no textures, only maths for each pixel: waves, foam, rain, fog, lightning, and the rig's lamps running down the water. Move your pointer to look around. A script turns the same file into HLSL.</p>
+        <p>There are no models or textures in this, it's all maths for each pixel: waves, foam, rain, fog, lightning and the rig's lights on the water. Move your mouse to look around. I've got a script that turns the same file into HLSL too.</p>
         <p class="do"><label>Weather <input type="range" min="0" max="1" step="0.01" value="0.75"></label></p>
         <p class="src"><button type="button" data-src="systems/glsl-hlsl/storm/storm.frag systems/glsl-hlsl/storm/storm.hlsl systems/glsl-hlsl/storm/convert.mjs">Read the source</button></p>
       </div>
@@ -190,7 +190,7 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
     <div class="wrap about">
       <h3><span>C++</span> Soft bodies in 6 KB</h3>
       <div>
-        <p>Grab one and throw it, or click empty space to add more. Each blob keeps its volume while it squashes. It's C++ compiled to WebAssembly with no libraries, not even the standard one.</p>
+        <p>Grab one and throw it, or click an empty spot to add more. They squash but they don't shrink. It's C++ turned into WebAssembly with no libraries at all.</p>
         <p class="do"><button type="button" data-do>Flip gravity</button><button type="button" data-do>Start over</button></p>
         <p class="src"><button type="button" data-src="systems/cpp/softbody/softbody.cpp">Read the source</button></p>
       </div>
@@ -201,8 +201,8 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
   <article class="wrap row" id="rollback" data-demo="rollback">
     <div class="text">
       <h3><span>Rust</span> Two players, one bad connection</h3>
-      <p>Left is one player's screen, right is the other's. Messages take 70 to 120 ms each way and one in eight never arrives, but nobody waits. Each side guesses, and when a guess was wrong it rewinds and replays the last few frames before you can see it.</p>
-      <p>Dashed rings show where the other screen has the ball. The red bars are rewinds: the taller the bar, the more frames replayed.</p>
+      <p>Left is one player's screen and right is the other's. Messages take 70 to 120 ms each way and 1 in 8 never shows up, but nobody has to wait. Each side guesses what the other one's doing, and if the guess was wrong it rewinds and replays the last few frames before you can see it.</p>
+      <p>The dashed rings are where the ball is on the other screen. The red bars are rewinds, and a taller bar means more frames got replayed.</p>
       <p class="src"><button type="button" data-src="systems/rust/rollback/src/session.rs systems/rust/rollback/src/game.rs systems/rust/rollback/src/fixed.rs systems/rust/rollback/src/net.rs systems/rust/rollback/tests/sync.rs">Read the source</button></p>
     </div>
     <div class="screens"><canvas aria-label="The match as player one sees it"></canvas><canvas aria-label="The match as player two sees it"></canvas></div>
@@ -212,7 +212,7 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
     <div class="split">
       <h3><span>TypeScript</span> The compiler behind this page</h3>
       <div>
-        <p>It turns Luau into JavaScript: types, string interpolation, metatables, coroutines, vectors and buffers. Every Roblox demo above runs through it. Edit the code and it runs as you type.</p>
+        <p>This turns Luau into JavaScript, and all the Roblox demos up there run on it. Change the code and it runs while you type.</p>
         <p class="src"><button type="button" data-src="systems/typescript/luau-js/src/compiler.ts systems/typescript/luau-js/src/parser.ts systems/typescript/luau-js/src/runtime.ts systems/typescript/luau-js/tests/test.mjs">Read the source</button></p>
       </div>
     </div>
@@ -225,7 +225,7 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
     <div class="wrap about">
       <h3><span>Java</span> A path tracer for blocks</h3>
       <div>
-        <p>This picture took 35 seconds on 14 threads. Light really bounces: 420 paths for every pixel, through fog, off wet steel and the sea, lit by 291 lamps. No libraries, one file.</p>
+        <p>This picture took 35 seconds on 14 threads. The light actually bounces around, 420 paths for every pixel, through the fog and off the wet steel and the sea. There are 291 lamps in it. It's one file with no libraries.</p>
         <p class="src"><button type="button" data-src="systems/java/lantern/Lantern.java">Read the source</button></p>
       </div>
     </div>
@@ -234,8 +234,8 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
   <article class="wrap row flip" id="erosion">
     <div class="text">
       <h3><span>Python</span> Mountains cut by rain</h3>
-      <p>Drag across the picture. One side is plain noise. The other is the same land after 110,000 raindrops rolled down it, cutting valleys and leaving sediment behind.</p>
-      <p>It exports a height map and a colour map for Studio's terrain importer.</p>
+      <p>Drag across the picture. One side is just noise. The other is the same land after 110,000 raindrops rolled down it and carved it up.</p>
+      <p>It saves a height map and a colour map, made for Studio's terrain importer.</p>
       <p class="src"><button type="button" data-src="systems/python/erosion/erosion.py systems/python/erosion/test_erosion.py">Read the source</button></p>
     </div>
     <div class="wipe" role="img" aria-label="Mountains before and after erosion"><i></i><i></i><input type="range" min="0" max="100" value="50" aria-label="Before and after"></div>
@@ -246,7 +246,7 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
     <div class="wrap about">
       <h3><span>Lua</span> Dungeons you can always finish</h3>
       <div>
-        <p>Doors are locked, and each key is hidden somewhere you can already reach. After building a dungeon, the generator plays it through, which is what you're watching. Any map that can't be finished, or that lets you skip a key, is thrown away.</p>
+        <p>The doors are locked and every key is somewhere you can already get to. Once it's made a dungeon it plays through the whole thing, and that's what you're watching. If it can't finish, or it can skip a key, it bins that one and tries again.</p>
         <p class="do"><button type="button" data-do>New dungeon</button><output></output></p>
         <p class="src"><button type="button" data-src="systems/lua/dungeon/dungeon.lua systems/lua/dungeon/test.lua">Read the source</button></p>
       </div>
@@ -256,8 +256,8 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
   <article class="wrap row" id="guard">
     <div class="text">
       <h3><span>C#</span> A guard who makes his own plans</h3>
-      <p>Nobody scripted these steps. He knows what each action needs and what it changes, and searches for the cheapest way to get what he wants. Take away his keycard and his plan changes.</p>
-      <p>Drops into Unity or Godot. A decision takes about 15 microseconds.</p>
+      <p>I never told him to do these steps. He knows what each action needs and what it changes, and he finds the cheapest way to get what he wants. If someone takes his keycard, he comes up with something else.</p>
+      <p>There's no engine code in it, so you can use it in Unity or Godot. One decision takes about 15 microseconds.</p>
       <p class="src"><button type="button" data-src="systems/csharp/goap/Goap.cs systems/csharp/goap/Program.cs">Read the source</button></p>
     </div>
     <ol class="shift">
@@ -271,7 +271,7 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
   <article class="wrap row flip" id="skills">
     <div class="text">
       <h3><span>HTML and CSS</span> A skill tree with no JavaScript</h3>
-      <p>Spend eight points. CSS alone unlocks skills in order, counts what you've spent, and won't let you refund something another skill depends on.</p>
+      <p>You get 8 points to spend. It's only CSS that unlocks the skills in order, counts your points and stops you refunding something another skill needs.</p>
       <p class="src"><button type="button" data-src="systems/html-css/skill-tree/index.html">Read the source</button></p>
     </div>
     <iframe src="systems/html-css/skill-tree/index.html" loading="lazy" title="Skill tree"></iframe>
@@ -281,8 +281,8 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
     <div class="split">
       <h3><span>SQL, still learning</span> Who came back, and who cheated</h3>
       <div>
-        <p>Twelve weeks of made-up players. This query shows how many of each week's new players were still around later. An update lands for players joining from week 7, and you can see it work.</p>
-        <p>A second query finds duplicated items, because an honest trade always adds up to zero. It then follows the fake coins to whoever they were passed on to.</p>
+        <p>12 weeks of made-up players. This shows how many of each week's new players were still playing later on. I put in an update for everyone joining from week 7, and you can see it worked.</p>
+        <p>There's another query that finds dupers. A normal trade always adds up to zero, so if one doesn't, somebody duped. Then it follows the fake coins to whoever got them.</p>
         <p class="src"><button type="button" data-src="systems/sql/telemetry/retention.sql systems/sql/telemetry/dupes.sql systems/sql/telemetry/economy.sql systems/sql/telemetry/schema.sql systems/sql/telemetry/run.mjs">Read the queries</button></p>
       </div>
     </div>
@@ -292,18 +292,18 @@ Sword, Sword, Crown  Ok, LimitReached, NotEnough</pre>
   <div class="wrap rest">
     <article id="matchmaker">
       <h3><span>Go</span> One queue for every server</h3>
-      <p>A Roblox server only sees its own players. This runs outside, and servers call it over HTTP, so everyone who presses Play lands in the same queue. It starts picky and accepts wider skill gaps the longer someone waits. Parties stay together.</p>
-      <p>In a simulated 20 minutes of players arriving, half the parties waited 11 seconds or less, and the typical match had teams within 12 rating points of each other.</p>
+      <p>A Roblox server only knows about its own players. This runs outside Roblox and your servers talk to it over HTTP, so everyone who presses Play ends up in the same queue. The longer you wait, the less picky it gets. Parties always stay together.</p>
+      <p>I simulated 20 minutes of players joining. Half the parties waited 11 seconds or less, and teams were usually within 12 rating points of each other.</p>
       <p class="src"><button type="button" data-src="systems/go/matchmaker/matchmaker.go systems/go/matchmaker/server.go systems/go/matchmaker/matchmaker_test.go systems/go/matchmaker/cmd/matchmaker/main.go">Read the source</button></p>
     </article>
     <article id="stage">
       <h3><span>JavaScript</span> The renderer you've been looking at</h3>
-      <p>The coaster and the walker are drawn by this: shadows, lamps, fog and a moving sea on plain WebGL, with no three.js. Everything solid in those scenes is the same box, drawn thousands of times.</p>
+      <p>This draws the coaster and the walker, with the shadows, lamps, fog and moving sea. It's plain WebGL, no three.js. Pretty much everything you see in them is the same box drawn thousands of times.</p>
       <p class="src"><button type="button" data-src="systems/javascript/stage/stage.js assets/js/demos/coaster.js assets/js/demos/walker.js">Read the source</button></p>
     </article>
     <article id="verify">
-      <h3><span>Bash</span> One command tests all of it</h3>
-      <p>Every system here has tests. This finds the ones your machine can run and runs them side by side. GitHub <a href="https://github.com/fornorharry/fornorharry.github.io/actions/workflows/systems.yml">runs all of them</a> whenever a system changes, and the output here is from there.</p>
+      <h3><span>Bash</span> One command runs all the tests</h3>
+      <p>This runs the tests for whatever your PC has installed, all at the same time. GitHub <a href="https://github.com/fornorharry/fornorharry.github.io/actions/workflows/systems.yml">runs all of them</a> whenever I change a system, and this is what it printed.</p>
       <pre>$ bash systems/verify.sh
 luau        ok       17.3 s
 lua         ok        9.0 s
@@ -331,20 +331,20 @@ glsl        ok        0.0 s</pre>
           <tr><th>Small system</th><td>€30 to 70</td></tr>
           <tr><th>Medium system</th><td>€70 to 180</td></tr>
           <tr><th>Large system</th><td>€180 to 400</td></tr>
-          <tr><th>Full game</th><td>Ask for a quote</td></tr>
+          <tr><th>Full game</th><td>Ask me</td></tr>
         </tbody>
       </table>
       <div>
-        <p>We agree what it should do and what it costs before I start. Half is paid up front and half before delivery, in Robux or by bank transfer.</p>
-        <p>I test it in Studio, then you get a Rojo project or a place file with a README. Small fixes after delivery are included.</p>
-        <p>To start, reply to the message this page came with. Say what the system should do, your budget and your deadline.</p>
+        <p>We agree on what it should do and the price before I start. You pay half up front and half before I send it, in Robux or by bank transfer.</p>
+        <p>I test it in Studio, then you get a Rojo project or a place file with a README. Small fixes after that are included.</p>
+        <p>To get started, just reply to the message you got this link in. Tell me what you want it to do, your budget and when you need it.</p>
       </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><p>Littleball91</p><p>All the code is on <a href="https://github.com/fornorharry/fornorharry.github.io">GitHub</a>.</p></div></footer>
+<footer><div class="wrap"><p>Littleball91</p><p>The code's on <a href="https://github.com/fornorharry/fornorharry.github.io">GitHub</a>.</p></div></footer>
 
 <dialog id="source" aria-label="Source code">
   <div class="bar"><div class="tabs"></div><a class="hub" target="_blank" rel="noopener">Open on GitHub</a><button type="button" class="close">Close</button></div>

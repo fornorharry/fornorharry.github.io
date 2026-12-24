@@ -1,5 +1,5 @@
-# Runs every system's tests on GitHub, including the ones that need tools the author's
-# machine doesn't have, and checks the Luau with Roblox's own compiler and type checker.
+# Runs all the tests on GitHub, even the ones my PC doesn't have the tools for, and checks
+# the Luau with Roblox's own compiler and type checker.
 name: systems
 on:
   push:
