@@ -3,6 +3,7 @@
 name: systems
 on:
   push:
+    branches: [main]
     paths: ["systems/**", ".github/workflows/systems.yml"]
   pull_request:
     paths: ["systems/**", ".github/workflows/systems.yml"]

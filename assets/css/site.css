@@ -78,7 +78,8 @@ select option { color: #000 }
 [data-demo] { position: relative }
 .start { position: absolute; left: var(--pad); top: 20px }
 .failed { padding: 14px var(--pad); background: var(--ember); color: #fff; max-width: none }
-.slide { overflow-x: auto; max-width: 100% }
+.slide { overflow-x: auto; max-width: 100%; min-height: 480px } /* Room for tables that fill in later, so links below them land right. */
+#retention .slide { min-height: 660px }
 
 /* Roblox: under the sea */
 .roblox { background: var(--abyss); color: var(--foam); padding: var(--gap) 0; --fill: var(--sun); --on: var(--ink); --focus: var(--lamp) }
@@ -181,7 +182,7 @@ i.c { font-style: normal; color: #a08d78 } i.s { font-style: normal; color: #8fd
   .bodies canvas { height: 110vw }
   .play { height: auto }
   .edit { height: 440px }
-  .log { min-height: 180px }
+  .log { min-height: 240px }
   #verify pre { grid-area: auto; margin-top: 16px }
   dl { grid-template-columns: 1fr }
   dd { border: 0; padding-top: 0 }
