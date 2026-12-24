@@ -1,20 +1,22 @@
 # Littleball91
 
-Roblox systems and Blender films. The site is live at **https://fornorharry.github.io/**, and most of the systems run in it.
+Hey, I make Roblox game systems and Blender films. All my code is in here and you can use it in your own games.
 
-![The rig rendered by the Java path tracer](assets/img/lantern-rig.jpg)
+You can try most of it on my site: **https://fornorharry.github.io/**
 
-## For Roblox (Luau)
+![Oil rig rendered with my path tracer](assets/img/lantern-rig.jpg)
 
-| System | What it does |
-| --- | --- |
-| [Coaster](systems/luau/coaster) | Track from a few nodes, banking worked out from the forces, and several trains kept apart by block signals |
-| [Walker](systems/luau/walker) | A legged creature with no animations: gait, inverse kinematics and balance |
-| [Horde](systems/luau/horde) | Pathfinding for hundreds of NPCs with one flow field |
-| [Packet](systems/luau/packet) | Remotes packed bit by bit into buffers, with everything malformed refused |
-| [Lag compensation](systems/luau/combat), [change tracking](systems/luau/data), [trading](systems/luau/economy) | Parts of the larger combat, saving and economy systems |
+## Roblox stuff
 
-Coaster, Walker, Horde and Packet are plain simulation code that never touches an Instance. Drop the `src` files in as ModuleScripts, step them from `RunService`, and move your own parts to the positions they give you:
+- [Coaster](systems/luau/coaster): I give it a few points and it builds the track, does the banking and runs 3 trains that can't crash into each other
+- [Walker](systems/luau/walker): a spider thing with 8 legs and zero animations, it works out where to step on its own
+- [Horde](systems/luau/horde): 400 NPCs chasing one spot without lagging, because they all share one path
+- [Packet](systems/luau/packet): makes remotes tiny and throws away the broken data exploiters send
+- [Lag compensation](systems/luau/combat), [data change tracking](systems/luau/data) and [trading](systems/luau/economy): parts from my bigger combat, saving and economy systems
+
+The first four only do the maths. They don't make any parts, so you hook them up to your own. I've tested the code but I haven't put these four in a Studio place yet.
+
+To use one, put the files from its `src` folder in as ModuleScripts and step it every frame. This is the walker:
 
 ```lua
 local Walker = require(ReplicatedStorage.Walker)
@@ -27,41 +29,40 @@ end
 local walker = Walker.new(vector.create(0, 10, 0), ground)
 RunService.Heartbeat:Connect(function(dt)
 	walker:Step(dt, target.Position, ground)
-	-- walker.Position, walker.Up and walker.Legs[i].Joints say where everything goes
+	-- move your parts to walker.Position and walker.Legs[i].Joints
 end)
 ```
 
-## In other languages
+## Other languages
 
-| Language | System |
-| --- | --- |
-| TypeScript | [Luau to JavaScript compiler](systems/typescript/luau-js), which runs the demos on the site |
-| JavaScript | [WebGL renderer](systems/javascript/stage) with shadows, lamps, fog and sea, no libraries |
-| Rust | [Rollback netcode](systems/rust/rollback) on a fixed-point game, tested on a simulated bad network |
-| C++ | [Soft bodies](systems/cpp/softbody) in 6 KB of WebAssembly |
-| GLSL and HLSL | [A storm at sea](systems/glsl-hlsl/storm) in one fragment shader |
-| Java | [Voxel path tracer](systems/java/lantern) with fog and hundreds of lamps |
-| Python | [Hydraulic erosion](systems/python/erosion), exported for Studio's terrain importer |
-| C# | [Goal-oriented action planner](systems/csharp/goap) for Unity or Godot NPCs |
-| Go | [Matchmaker](systems/go/matchmaker) that Roblox servers share over HTTP |
-| Lua | [Dungeon generator](systems/lua/dungeon) whose locks and keys always work out |
-| HTML and CSS | [Skill tree](systems/html-css/skill-tree) with no JavaScript |
-| SQL | [Retention, inflation and dupe detection](systems/sql/telemetry) in SQLite |
-| Bash | [Test runner](systems/verify.sh) for all of the above |
+- TypeScript: [a compiler that turns Luau into JavaScript](systems/typescript/luau-js), it's what runs the Roblox demos on my site
+- JavaScript: [the 3D renderer](systems/javascript/stage) for the coaster and walker
+- Rust: [rollback netcode](systems/rust/rollback), like fighting games use
+- C++: [squishy soft bodies](systems/cpp/softbody)
+- GLSL and HLSL: [a storm at sea](systems/glsl-hlsl/storm) in one shader
+- Java: [a path tracer for blocks](systems/java/lantern), it made the picture up top
+- Python: [mountains cut by rain](systems/python/erosion), you can import them as Studio terrain
+- C#: [NPCs that plan what to do](systems/csharp/goap), for Unity or Godot
+- Go: [a matchmaker](systems/go/matchmaker) that works across all your Roblox servers
+- Lua: [dungeons with locks and keys](systems/lua/dungeon) you can always finish
+- HTML and CSS: [a skill tree](systems/html-css/skill-tree) with no JavaScript
+- SQL: [finding dupers and seeing who comes back](systems/sql/telemetry), I'm still learning this one
+- Bash: [one script that tests everything](systems/verify.sh)
 
 ## Running the tests
 
 ```bash
-bash systems/verify.sh          # everything your machine has the tools for
-bash systems/verify.sh rust go  # just these
+bash systems/verify.sh
 ```
 
-[GitHub Actions](.github/workflows/systems.yml) runs all of them, and also runs the Luau specs on Roblox's own Luau.
+It skips anything you don't have installed. Add names to only run some, like `bash systems/verify.sh rust go`.
 
-After changing the compiler, rebuild the copy the site uses with `node systems/typescript/luau-js/build.mjs`. To see the site locally, serve this folder with any static server.
+If you change the compiler, run `node systems/typescript/luau-js/build.mjs` after so the site gets the new version.
 
-## Films
+## My films
 
-Perihelion, North Sea and The End of a World are in [films](films). The End of a World is an unofficial fan production, not affiliated with or endorsed by Marvel Studios. Music: "The End of the World" by Sienna Spiro. Earth imagery: NASA.
+Perihelion, North Sea and The End of a World are all in [films](films).
 
-Code is under the [MIT license](LICENSE). The films are not.
+The End of a World is a fan film. It's not affiliated with or endorsed by Marvel Studios. The music is "The End of the World" by Sienna Spiro and the Earth images are from NASA.
+
+You can use the code for anything ([MIT license](LICENSE)), just not the films.
